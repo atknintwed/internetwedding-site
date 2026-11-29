@@ -547,11 +547,8 @@ var T = {
  en:{
   nav:{releases:'Releases',artists:'Artists',work:'How we work',about:'About'},
   menu:'Menu', close:'Close',
-  jNav:'Work with us', jbTitle:'Work with us', jbIntro:'Open roles go up here first. Nothing that fits? Write to us anyway.', jbOpen:'Open roles',
-  jobs:[{id:'social-media-manager',title:'Social Media Manager',tag:'Istanbul · Freelance',
-    lead:'We’re looking for a social media manager for Internet Wedding and our artists’ accounts.',
-    parts:[['Running the accounts','You plan the content calendar, make and publish the posts, and keep every artist’s voice their own.'],['Working with the team','You turn release and live plans into posts together with the artists and our team, and keep track of what works.']],
-    subject:'Social Media Manager'}],
+  jNav:'Work with us', jbTitle:'Work with us', jbIntro:'Open roles go up here first. Nothing that fits? Write to us anyway.', jbOpen:'Open roles', jbNone:'No open roles right now.',
+  jobs:[],
   jbApply:'Apply for this role',
   jbOpenApp:'Open application', jbOpenText:'Tell us what you do and how you’d like to work with independent artists.', jbOpenBtn:'Write to us',
   jf:{lbl:'Application',h:'Apply',intro:'Fill this in and attach your CV. It comes straight to our inbox and we reply by email.',
@@ -625,11 +622,8 @@ var T = {
  tr:{
   nav:{releases:'Yayınlar',artists:'Sanatçılar',work:'Nasıl çalışıyoruz',about:'Hakkında'},
   menu:'Menü', close:'Kapat',
-  jNav:'Bizimle çalış', jbTitle:'Bizimle çalış', jbIntro:'Açık pozisyonları önce burada duyuruyoruz. Sana uyan bir şey yoksa yine de yaz.', jbOpen:'Açık pozisyonlar',
-  jobs:[{id:'social-media-manager',title:'Sosyal Medya Yöneticisi',tag:'İstanbul · Freelance',
-    lead:'Internet Wedding’in ve sanatçılarımızın hesapları için bir sosyal medya yöneticisi arıyoruz.',
-    parts:[['Hesapları yürütmek','İçerik takvimini planlıyor, paylaşımları üretip yayınlıyor ve her sanatçının sesini kendine ait tutuyorsun.'],['Ekiple çalışmak','Yayın ve konser planlarını sanatçılarla ve ekibimizle birlikte paylaşımlara çeviriyor, neyin işe yaradığını takip ediyorsun.']],
-    subject:'Social Media Manager'}],
+  jNav:'Bizimle çalış', jbTitle:'Bizimle çalış', jbIntro:'Açık pozisyonları önce burada duyuruyoruz. Sana uyan bir şey yoksa yine de yaz.', jbOpen:'Açık pozisyonlar', jbNone:'Şu an açık pozisyon yok.',
+  jobs:[],
   jbApply:'Bu pozisyona başvur',
   jbOpenApp:'Açık başvuru', jbOpenText:'Ne yaptığını ve bağımsız sanatçılarla nasıl çalışmak istediğini anlat.', jbOpenBtn:'Bize yaz',
   jf:{lbl:'Başvuru',h:'Başvur',intro:'Formu doldur, CV’ni ekle. Başvurun doğrudan bize ulaşır, dönüşü e-postayla yapıyoruz.',
@@ -1192,7 +1186,8 @@ function jobsPage(){
      +'<div class="job-foot" style="justify-content:flex-end">'
      +'<button type="button" class="btn dark" data-jf="1" aria-controls="jf" style="min-height:56px;padding:0 24px;flex:none">'+x.jbApply+' ↓︎</button></div></article>';
   });
-  h+='</section>'+jobForm(x.jobs[0]);
+  if(!x.jobs.length) h+='<p class="lede rv" style="margin:0">'+x.jbNone+'</p>';
+  h+='</section>'+(x.jobs.length?jobForm(x.jobs[0]):'');
   h+='<section style="background:var(--black);color:var(--white)"><div class="in two" style="padding-top:56px;padding-bottom:56px;align-items:center">'
    +'<div style="display:flex;flex-direction:column;gap:12px"><span class="lbl rv" style="color:var(--lime)">'+x.jbOpenApp+'</span><p class="hd rv" style="font-size:clamp(28px,3.6vw,52px);line-height:1.1;margin:0;max-width:22ch">'+x.jbOpenText+'</p></div>'
    +'<a class="btn rv" href="mailto:'+WORK_EMAIL+'?subject='+encodeURIComponent(x.jbOpenApp)+'" style="min-height:64px;padding:0 28px;font-size:17px;flex:none">'+x.jbOpenBtn+' →︎</a></div></section>';
