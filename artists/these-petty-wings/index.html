@@ -40,6 +40,8 @@ a:hover{text-decoration-thickness:2px}
 img,svg{max-width:100%}
 .in{max-width:1360px;margin:0 auto;padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}
 .hd{font-family:"IW Rounded","Helvetica Neue",Arial,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:-.02em;margin:0;text-wrap:balance}
+/* TR büyük harflerde İ noktası, Ğ şapkası, Ş/Ç çengeli üst ve alt satıra taşmasın */
+.hd:lang(tr){line-height:1.12!important}
 .lbl{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.05em}
 .mute{color:var(--mute)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -76,7 +78,7 @@ img,svg{max-width:100%}
 .hero .in{padding-top:28px;padding-bottom:56px;display:flex;flex-direction:column;gap:44px}
 .meta{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
 .hero h1{font-size:clamp(52px,10.4vw,156px);line-height:.88}
-.hero h1[lang="tr"]{font-size:clamp(40px,6.6vw,100px)}
+.hero h1[lang="tr"]{font-size:clamp(40px,6.4vw,96px)}
 .mw{display:inline-block;padding:.1em 0;margin:-.1em 0;color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:repeat-x;background-color:var(--black)}
 .mw.bgm{background-color:transparent}
 .gw{position:relative;display:inline-block}
@@ -758,6 +760,11 @@ var RELEASES = [
 
 var IWT='Internet Wedding (Ebrar Çağlayan, Atakan Durdu)';
 var FILMS = [
+ {id:'from-beijing-to-annecy',clip:'https://internetweddingmusic.com/films/from-beijing-to-annecy.mp4',still:'https://internetweddingmusic.com/films/from-beijing-to-annecy.jpg',title:'From Beijing to Annecy',tl:'en',kind:{en:'Commercial',tr:'Reklam filmi'},year:'2026',len:'0:42',
+  role:{en:['Original score','Sound design'],tr:['Özgün müzik','Ses tasarımı']},
+  text:{en:'A film for Salomon Sportstyle and SOULGOODS, directed by Louïs Rault Watanabe. It follows dancers, skaters and athletes across Beijing and the Great Wall.',tr:'Louïs Rault Watanabe’nin Salomon Sportstyle ve SOULGOODS için yönettiği film. Dansçılar, kaykaycılar ve sporcularla Pekin’den Çin Seddi’ne uzanıyor.'},
+  credits:[[{en:'Client',tr:'Müşteri'},'Salomon Sportstyle × SOULGOODS'],[{en:'Directed by',tr:'Yönetmen'},'Louïs Rault Watanabe'],[{en:'Music and sound design',tr:'Müzik ve ses tasarımı'},IWT]],
+  links:[]},
  {id:'the-praying-man',clip:'https://internetweddingmusic.com/films/the-praying-man.mp4',still:'https://internetweddingmusic.com/films/the-praying-man.jpg',title:'The Praying Man',tl:'en',kind:{en:'Experimental short film',tr:'Deneysel kısa film'},year:'2025',len:'3:11',
   role:{en:['Sound design'],tr:['Ses tasarımı']},
   text:{en:'A three-minute experimental short written and directed by Hasan Ozan Sarıkovanlık, starring Vedat Erincin.',tr:'Hasan Ozan Sarıkovanlık’ın yazıp yönettiği, Vedat Erincin’in oynadığı üç dakikalık deneysel kısa film.'},
