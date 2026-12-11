@@ -580,7 +580,7 @@ var T = {
   sfp:{nav:'Sound for Picture',title:'Sound for Picture',lbl:'Audio post-production & original score',
     lead:'From writing the music to mixing the picture. All aspects of sound in one place.',
     p1:'Internet Wedding creates sound and music for film, series and advertising end to end. Our in-house team oversees each step of the process, from sound design to the final mix, so the final work stays true to the creative direction of the picture.',
-    p2:'We work around your cut and your schedule, and deliver to the technical specs your platform or broadcaster requires. How your credits are listed is entirely up to you.',
+    p2:'',
     svcH:'What we do',
     svc:[['Original score',['Composition for picture','Themes and cues','Recording and production']],['Sound design and foley',['Designed sound and effects','Foley','Atmospheres']],['Mix',['Dialogue, music and effects mix','Film, series and ad formats']],['Delivery',['Stems and M&E','Loudness specs for broadcast and streaming']]],
     work:'Selected work', all:'All projects', role:'Our role', watch:'Watch', more:'More projects', links:'Links',
@@ -655,7 +655,7 @@ var T = {
   sfp:{nav:'Sound for Picture',title:'Film Müziği ve Ses Tasarımı',lbl:'Film, dizi ve reklam',
     lead:'Bir projenin sesini başından sonuna kadar şekillendiriyoruz. Besteleme, ses tasarımı ve miks dahil tüm süreci üstleniyoruz.',
     p1:'<span lang="en">Internet Wedding</span>, film, dizi ve reklam projelerinin tüm ses prodüksiyonunu üstleniyor. Kendi ekibimizle ses tasarımından son mikse kadar her aşamayı yürütüyor, ortaya çıkan işin projenin yaratıcı yönüyle uyumunu koruyoruz.',
-    p2:'Projenin kurgusuna ve takvimine uyum sağlıyor, dijital platformunun ya da yayıncının teknik gerekliliklerine göre teslim ediyoruz. Jenerikte adların nasıl yer alacağına tamamen sen karar veriyorsun.',
+    p2:'',
     svcH:'Ne yapıyoruz',
     svc:[['Özgün müzik',['Görüntüye beste','Tema ve cue’lar','Kayıt ve prodüksiyon']],['Ses tasarımı ve foley',['Ses tasarımı ve efektler','Foley','Atmosferler']],['Miks',['Diyalog, müzik ve efekt miksi','Film, dizi ve reklam formatları']],['Teslim',['Stem’ler ve M&E','Yayın ve platformlar için loudness standartları']]],
     work:'Seçili işler', all:'Tüm işler', role:'Rolümüz', watch:'İzle', more:'Diğer işler', links:'Linkler',
@@ -1281,7 +1281,7 @@ function sfpPage(){
   return pageHead('var(--green)','var(--black)',s.lbl,s.title,lang==='en'?'en':'')
    +'<section class="in" style="padding-top:56px;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px 64px" id="about-body">'
    +'<p class="hd rv" style="font-size:clamp(30px,3.8vw,56px);line-height:1.08;margin:0">'+s.lead+'</p>'
-   +'<div style="display:flex;flex-direction:column;gap:20px;font-size:19px;line-height:1.55;max-width:58ch"><p class="rv" style="margin:0">'+s.p1+'</p><p class="rv" style="margin:0">'+s.p2+'</p></div></section>'
+   +'<div style="display:flex;flex-direction:column;gap:20px;font-size:19px;line-height:1.55;max-width:58ch"><p class="rv" style="margin:0">'+s.p1+'</p>'+(s.p2?'<p class="rv" style="margin:0">'+s.p2+'</p>':'')+'</div></section>'
    +'<section style="border-top:2px solid var(--black)"><div class="in" style="padding-top:56px;padding-bottom:72px;display:flex;flex-direction:column;gap:28px">'
    +'<div class="lbl rv" style="display:flex;justify-content:space-between;gap:16px"><span>'+s.work+'</span><span>'+FILMS.length+'</span></div>'
    +'<div class="fgrid">'+FILMS.map(ftile).join('')+'</div></div></section>'
