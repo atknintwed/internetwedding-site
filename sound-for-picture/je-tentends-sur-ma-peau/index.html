@@ -132,6 +132,23 @@ img,svg{max-width:100%}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:24px}
 .vbox{aspect-ratio:16/9;border:2px solid var(--black);background:var(--black)}
 .vbox iframe{width:100%;height:100%;border:0;display:block}
+.vbox{position:relative}
+/* videolar tıklayınca yüklenir (denetim md. 5) */
+.vload{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:var(--black);color:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;font:inherit;z-index:1}
+.vload img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.vl-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:16px}
+.vl-b{background:var(--white);color:var(--black);padding:12px 18px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--black)}
+.vl-n{font-size:13px}
+.vload:hover .vl-b,.vload:focus-visible .vl-b{background:var(--lime)}
+/* hareketi durdur (denetim md. 16) */
+.still .iwp-mq span{-webkit-animation-play-state:paused;animation-play-state:paused}
+.still .ticker .row{-webkit-animation-play-state:paused;animation-play-state:paused}
+.mbtn{white-space:nowrap;font:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:inherit;border:2px solid currentColor;padding:6px 10px;min-height:32px;cursor:pointer}
+.mbtn:hover{background:var(--white);color:var(--black)}
+.hero .mbtn{position:absolute;right:16px;bottom:16px;z-index:2;color:var(--white)}
+.fkun{flex:1 1 320px;text-align:right;font-size:11px;line-height:1.5;opacity:.9;padding-right:150px}
+@media(max-width:700px){.fkun{text-align:left;padding-right:0}.fbar{padding-bottom:76px}}
+.nlleg{display:block;color:var(--mute-d);font-size:13px;margin:-2px 0 2px}
 textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;padding-top:12px;padding-bottom:12px}
 .tile-sub{font-size:15px;color:var(--mute);margin-top:2px}
 .cover .t{font-size:24px;line-height:1.05;letter-spacing:-.01em}
@@ -310,7 +327,7 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
 .iwp.on{visibility:visible;pointer-events:auto;-webkit-clip-path:circle(var(--pr,700px) at var(--px,calc(100% - 60px)) var(--py,calc(100% - 22px)));clip-path:circle(var(--pr,700px) at var(--px,calc(100% - 60px)) var(--py,calc(100% - 22px)));transition:-webkit-clip-path .62s cubic-bezier(.65,0,.3,1),clip-path .62s cubic-bezier(.65,0,.3,1),visibility 0s}
 .iwp-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 4px 0 10px;cursor:grab;touch-action:none}
 .iwp-bar .lbl{flex:1;font-size:11px;letter-spacing:.12em}
-.iwp-sq{width:24px;height:22px;border:2px solid var(--white);background:transparent;color:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.iwp-sq{width:24px;height:24px;border:2px solid var(--white);background:transparent;color:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .iwp-sq:hover{background:var(--white);color:var(--black)}
 .iwp-sq svg{width:10px;height:10px}
 .iwp-lcd{background:var(--lime);color:var(--black);margin:0 8px;padding:8px 10px 6px;font-family:"VT323",ui-monospace,Menlo,monospace;display:flex;flex-direction:column;gap:2px}
@@ -437,7 +454,7 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
   html{scroll-behavior:auto}
   #app{animation:none}
   .js .rv{opacity:1;transform:none;transition:none}
-  .ticker .row{-webkit-animation-duration:120s;animation-duration:120s}
+  .ticker .row{-webkit-animation:none;animation:none}
   .cover,.rname{transition:none}
   .mmenu,.mmenu.open{-webkit-clip-path:none;clip-path:none}
   .mmenu{opacity:0;transition:opacity .3s ease,visibility 0s linear .3s}
@@ -445,7 +462,7 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
   .iwp-mq span{animation:none;padding-left:0}
 }
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>/* VT323 (OFL) siteye gömülü; Google Fonts bağlantısı yok (denetim md. 6, 11 Aralık 2026) */@font-face{font-family:"VT323";font-style:normal;font-weight:400;font-display:swap;src:url(https://internetweddingmusic.com/fonts/vt323-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:"VT323";font-style:normal;font-weight:400;font-display:swap;src:url(https://internetweddingmusic.com/fonts/vt323-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
 </head>
 <body>
 <a class="sr" href="#app">Skip to content</a>
@@ -601,7 +618,7 @@ var T = {
   aboutText:'Internet Wedding is a label from Istanbul for artists who make records on their own terms. We step in where the project needs help and protect the artist’s rights along the way.',
   catalogue:'Catalogue',
   sendLbl:'Submissions', sendH:'Send us your music', sendText:'We listen to everything that comes in. Tell us who you are and what you’re working on.', sendBtn:'Submission form',
-  contact:'Contact', city:'Istanbul', newsletter:'Newsletter', nlText:'', nlPh:'name@example.com', nlBtn:'Subscribe', nlDone:'Thanks, you’re on the list.', nlErr:'That didn’t work. Check the address and try again.',
+  contact:'Contact', city:'Istanbul', newsletter:'Newsletter', nlText:'', nlPh:'name@example.com', nlBtn:'Subscribe', nlDone:'Thanks, you’re on the list.', nlErr:'That didn’t work. Check the address and try again.', nlLegal:'Emails about new releases and shows. Unsubscribe any time.', loadVid:'Load video', loadNote:'Loads from %s', motionOff:'Pause motion', motionOn:'Play motion',
   pattern:'Pattern',
   allReleases:'All releases', allArtists:'All artists',
   listen:'Listen', tracklist:'Tracklist', credits:'Credits', more:'More releases',
@@ -676,7 +693,7 @@ var T = {
   aboutText:'<span lang="en">Internet Wedding</span>, müziğini kendi istediği gibi üreten bağımsız sanatçılara alan açan bir plak şirketi. Proje boyunca ihtiyaç duyulan noktalarda devreye giriyor, sanatçıların haklarını da gözetiyoruz.',
   catalogue:'Katalog',
   sendLbl:'Başvurular', sendH:'Müziğini gönder', sendText:'Gelen her şeyi dinliyoruz. Kim olduğunu ve üzerinde çalıştığın işi anlat.', sendBtn:'Başvuru formu',
-  contact:'İletişim', city:'İstanbul', newsletter:'Bülten', nlText:'', nlPh:'ad@ornek.com', nlBtn:'Abone ol', nlDone:'Teşekkürler, listeye eklendin.', nlErr:'Olmadı. Adresi kontrol edip tekrar dene.',
+  contact:'İletişim', city:'İstanbul', newsletter:'Bülten', nlText:'', nlPh:'ad@ornek.com', nlBtn:'Abone ol', nlDone:'Teşekkürler, listeye eklendin.', nlErr:'Olmadı. Adresi kontrol edip tekrar dene.', nlLegal:'E-postayla yeni yayın ve konser duyuruları. İstediğin zaman ayrılabilirsin.', loadVid:'Videoyu yükle', loadNote:'%s üzerinden yüklenir', motionOff:'Hareketi durdur', motionOn:'Hareketi başlat',
   pattern:'Desen',
   allReleases:'Tüm yayınlar', allArtists:'Tüm sanatçılar',
   listen:'Dinle', tracklist:'Parça listesi', credits:'Künye', more:'Diğer yayınlar',
@@ -1070,8 +1087,9 @@ function renderFoot(){
    +'<div class="stack" aria-label="Internet Wedding">'+LOGO_STACK_W+'</div>'
    +'<div class="fcols"><div><span class="lbl">'+x.contact+'</span><span>'+x.city+'</span><span style="user-select:all;overflow-wrap:anywhere">'+EMAIL+'</span><a href="#work-with-us" style="margin-top:8px">'+x.jNav+' →︎</a></div>'
    +'<div><label class="lbl" for="nl">'+x.newsletter+'</label>'+(x.nlText?'<span style="color:var(--mute-d)">'+x.nlText+'</span>':'')+''
-   +'<input class="nl" id="nl" type="email" placeholder="'+x.nlPh+'" autocomplete="email"><button type="button" class="btn" id="nlb" style="justify-content:center">'+x.nlBtn+'</button><span id="nlm" role="status" style="color:var(--lime)"></span></div></div></div>'
-   +'<div class="fbar lbl"><span style="display:flex;align-items:center;gap:14px">'+art('iwfill',{label:'Internet Wedding',ink:'#FFFFFF',paper:'#1A1A1A'})+'<span>© 2026 <span lang="en">Internet Wedding</span></span></span>'
+   +'<input class="nl" id="nl" type="email" placeholder="'+x.nlPh+'" autocomplete="email" aria-describedby="nlleg"><span class="nlleg" id="nlleg">'+x.nlLegal+'</span><button type="button" class="btn" id="nlb" style="justify-content:center">'+x.nlBtn+'</button><span id="nlm" role="status" style="color:var(--lime)"></span></div></div></div>'
+   +'<div class="fbar lbl"><span style="display:flex;align-items:center;gap:14px">'+art('iwfill',{label:'Internet Wedding',ink:'#FFFFFF',paper:'#1A1A1A'})+'<span>© 2026 <span lang="en">Internet Wedding</span></span><button type="button" class="mbtn" data-motion></button></span>'
+   +'<span class="fkun" lang="tr">İNTERNET WEDDİNG SANATSAL PROJE YÖNETİMİ DAĞITIM SANAYİ VE TİCARET LİMİTED ŞİRKETİ · MERSİS 0478124479300001</span>'
    +'</div></div>';
   document.getElementById('nlb').onclick=function(){
     var b=this,inp=document.getElementById('nl'),m=document.getElementById('nlm'),em=inp.value.trim();
@@ -1081,6 +1099,7 @@ function renderFoot(){
       .then(function(){m.textContent=t().nlDone;inp.value=''}).catch(function(){m.textContent=t().nlErr}).then(function(){b.disabled=false});
   };
   document.getElementById('nl').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('nlb').click()}});
+  applyStill();
 }
 
 function home(){
@@ -1088,7 +1107,7 @@ function home(){
   var tick=x.ticker.map(function(p){return '<span lang="'+p[0]+'">'+esc(p[1])+'</span><span aria-hidden="true">/</span>'}).join('');
   var row='<span>'+tick+'</span>';
   return ''
-  +'<section class="hero"><video class="hero-bg" src="https://internetweddingmusic.com/media/hero-kokular.mp4" poster="https://internetweddingmusic.com/media/hero-kokular.jpg" muted loop playsinline'+(IWM.reduce?'':' autoplay')+' preload="auto" aria-hidden="true" tabindex="-1"></video><div class="hero-dim" aria-hidden="true"></div><div class="in">'
+  +'<section class="hero"><video class="hero-bg" src="https://internetweddingmusic.com/media/hero-kokular.mp4" poster="https://internetweddingmusic.com/media/hero-kokular.jpg" muted loop playsinline'+(IWM.reduce?'':' autoplay')+' preload="auto" aria-hidden="true" tabindex="-1"></video><div class="hero-dim" aria-hidden="true"></div><button type="button" class="mbtn" data-motion></button><div class="in">'
   +'<div class="lbl meta rv"><span>'+x.meta[0]+'</span><span>'+x.meta[1]+'</span></div>'
   +'<h1 class="hd rv" lang="'+lang+'">'+heroH1()+'</h1>'
   +'<div class="two"><p class="lede rv rv-d1">'+x.lede+'</p>'
@@ -1272,6 +1291,27 @@ function fMedia(f,big){
   if(f.still) return '<img src="'+f.still+'" alt="" loading="lazy" decoding="async">';
   return '';
 }
+function vload(src,title,svc,img){
+  var x=t();
+  return '<button type="button" class="vload" data-src="'+esc(src)+'" data-title="'+esc(title)+'" aria-label="'+esc(x.loadVid+': '+title+' ('+x.loadNote.replace('%s',svc)+')')+'">'+(img?'<img src="'+img+'" alt="" loading="lazy" decoding="async">':'')
+   +'<span class="vl-in" aria-hidden="true"><span class="vl-b">▶︎ '+x.loadVid+'</span><span class="vl-n">'+x.loadNote.replace('%s',svc)+'</span></span></button>';
+}
+var STILL=false; try{STILL=localStorage.getItem('iw-still')==='1'}catch(e){}
+function applyStill(){
+  document.documentElement.classList.toggle('still',STILL);
+  [].forEach.call(document.querySelectorAll('video'),function(v){ if(!v.loop) return;
+    if(STILL) v.pause(); else if(!IWM.reduce){var p=v.play(); if(p&&p.catch)p.catch(function(){})} });
+  [].forEach.call(document.querySelectorAll('[data-motion]'),function(b){b.textContent=STILL?t().motionOn:t().motionOff;b.hidden=!!IWM.reduce});
+}
+document.addEventListener('click',function(e){
+  var el=e.target&&e.target.closest?e.target:null; if(!el) return;
+  var m=el.closest('[data-motion]');
+  if(m){STILL=!STILL;try{localStorage.setItem('iw-still',STILL?'1':'0')}catch(_){}applyStill();return}
+  var b=el.closest('.vload');
+  if(b){var f=document.createElement('iframe');f.src=b.getAttribute('data-src');f.title=b.getAttribute('data-title');
+    f.setAttribute('allow','autoplay; fullscreen; picture-in-picture; encrypted-media');f.setAttribute('allowfullscreen','');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    b.parentNode.replaceChild(f,b);f.focus()}
+});
 function ftile(f){
   var m=fMedia(f);
   return '<a class="ftile rv" href="#film-'+f.id+'"><div class="fcard'+(m?' has-m':'')+'">'+m
@@ -1302,7 +1342,7 @@ function sfpCta(){
 function film(f){
   var x=t(), s=x.sfp, i=FILMS.indexOf(f), pr=FILMS[(i-1+FILMS.length)%FILMS.length], nx=FILMS[(i+1)%FILMS.length];
   var media=f.video?'<div class="fmedia" style="aspect-ratio:4/3;padding:0"><video src="'+f.video+'"'+(f.still?' poster="'+f.still+'"':'')+' controls playsinline preload="metadata" style="object-fit:contain" title="'+esc(f.title)+'"></video></div>'
-    :f.vimeo?'<div class="fmedia"><iframe src="https://player.vimeo.com/video/'+f.vimeo+'?dnt=1&title=0&byline=0&portrait=0" title="'+esc(f.title)+' – Vimeo" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
+    :f.vimeo?'<div class="fmedia">'+vload('https://player.vimeo.com/video/'+f.vimeo+'?dnt=1&title=0&byline=0&portrait=0&autoplay=1',f.title+' – Vimeo','Vimeo',f.still)+'</div>'
     :(f.clip||f.still?'<div class="fmedia">'+fMedia(f,1)+'</div>':'');
   var h='<div class="in crumb"><a class="lbl" href="#sfp">←︎ <span lang="en">Sound for Picture</span></a></div>'
    +'<section class="in" style="padding-bottom:40px;display:flex;flex-direction:column;gap:20px">'
@@ -1340,7 +1380,7 @@ function release(r){
   if(r.tracks.length) h+='<div class="rv"><span class="lbl" style="display:block;padding-bottom:8px">'+x.tracklist+'</span>'+r.tracks.map(function(tr,i){var tag=tr[2]==='single'?'<span class="chip">'+x.single+'</span>':tr[2]==='focus'?'<span class="chip on">'+x.focus+'</span>':'';return '<div class="trk"><span class="lbl mute">'+String(i+1).padStart(2,'0')+'</span><span style="font-weight:500"><span lang="'+r.tll+'">'+esc(tr[0])+'</span>'+tag+'</span><span style="font-variant-numeric:tabular-nums">'+tr[1]+'</span></div>'}).join('')+'<div class="end"></div></div>';
   h+='<div class="rv"><span class="lbl" style="display:block;padding-bottom:8px">'+x.credits+'</span>'+r.credits.map(function(c){return '<div class="kv"><span class="mute">'+L(c[0])+'</span><span>'+esc(L(c[1]))+'</span></div>'}).join('')+'<div class="end"></div></div>';
   h+='</div></section>'
-  if(r.videos&&r.videos.length) h+='<section class="in vids" style="padding-bottom:80px;display:flex;flex-direction:column;gap:16px"><div class="lbl rv" style="display:flex;justify-content:space-between;gap:16px;border-top:2px solid var(--black);padding-top:12px"><span>'+x.watch+'</span><span>'+x.mvids+'</span></div><div class="vgrid">'+r.videos.map(function(v){return '<div class="vbox rv"><iframe src="https://www.youtube-nocookie.com/embed/'+v+'?rel=0" title="'+esc(r.title)+' – YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'}).join('')+'</div></section>';
+  if(r.videos&&r.videos.length) h+='<section class="in vids" style="padding-bottom:80px;display:flex;flex-direction:column;gap:16px"><div class="lbl rv" style="display:flex;justify-content:space-between;gap:16px;border-top:2px solid var(--black);padding-top:12px"><span>'+x.watch+'</span><span>'+x.mvids+'</span></div><div class="vgrid">'+r.videos.map(function(v){return '<div class="vbox rv">'+vload('https://www.youtube-nocookie.com/embed/'+v+'?rel=0&autoplay=1',r.title+' – YouTube','YouTube','')+'</div>'}).join('')+'</div></section>';
   +'<section style="border-top:2px solid var(--black)"><div class="in" style="padding-top:56px;padding-bottom:80px;display:flex;flex-direction:column;gap:28px"><h2 class="hd rv" style="font-size:clamp(32px,4vw,56px);line-height:1">'+x.more+'</h2><div class="grid4">'+RELEASES.filter(function(o){return o!==r}).map(tile).join('')+'</div></div></section>';
   var ri=RELEASES.indexOf(r), pr=RELEASES[(ri-1+RELEASES.length)%RELEASES.length], nx=RELEASES[(ri+1)%RELEASES.length];
   h+=pager('#release-'+pr.id,x.prevRel,pr.title,pr.tl,'#release-'+nx.id,x.nextRel,nx.title,nx.tl);
@@ -1669,7 +1709,7 @@ function route(keepScroll){
   else {html=home(); if(['releases','artists','work','sound-for-picture'].indexOf(h)>-1) sectionTarget=h}
   renderNav(h);
   app.style.animation='none'; app.offsetHeight; app.style.animation='';
-  app.innerHTML=html;
+  app.innerHTML=html; setTimeout(applyStill,0);
   document.title=({apply:t().apply.h,catalogue:t().catTitle,live:t().liveTitle,journal:t().jTitle,about:t().aTitle,'work-with-us':t().jbTitle}[h]?{apply:t().apply.h,catalogue:t().catTitle,live:t().liveTitle,journal:t().jTitle,about:t().aTitle,'work-with-us':t().jbTitle}[h]+' · ':'')+'Internet Wedding';
   (function(){var R=h.indexOf('release-')===0&&RELEASES.filter(function(o){return o.id===h.slice(8)})[0],Ak=h.indexOf('artist-')===0&&ARTISTS[h.slice(7)];
     var Fm=h.indexOf('film-')===0&&filmById(h.slice(5));
