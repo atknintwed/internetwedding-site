@@ -76,6 +76,7 @@ img,svg{max-width:100%}
 .hero .in{padding-top:28px;padding-bottom:56px;display:flex;flex-direction:column;gap:44px}
 .meta{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
 .hero h1{font-size:clamp(52px,10.4vw,156px);line-height:.88}
+.hero h1[lang="tr"]{font-size:clamp(40px,6.4vw,96px)}
 .mw{display:inline-block;padding:.1em 0;margin:-.1em 0;color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:repeat-x;background-color:var(--black)}
 .mw.bgm{background-color:transparent}
 .gw{position:relative;display:inline-block}
@@ -858,8 +859,8 @@ var IWM={vis:[],io:null,target:0,lastY:0,run:false,raf:0,reduce:false};
 try{IWM.reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;IWM.touch=matchMedia('(hover: none)').matches;if(/[?&]still\b/.test(location.search))IWM.reduce=true}catch(e){}
 var HEROMASK=(/[?&]mask=(all|noise|glitch|both)/.exec(location.search)||[])[1]||'';
 function heroH1(){
-  var w=lang==='tr'?['Gürültüden','uzak']:['Away','from','the','noise'];
-  var mi=lang==='tr'?0:3;
+  var w=lang==='tr'?['Senin','müziğin,','senin','kararların.','Kargaşadan','uzakta,','olmasını','istediğin','gibi.']:['Your','music,','your','terms,','away','from','the','noise'];
+  var mi=lang==='tr'?4:7;
   if(!HEROMASK) return w.join(' ');
   return w.map(function(x,i){
     if(HEROMASK==='glitch'||HEROMASK==='both'){if(i!==mi)return x;var inner=HEROMASK==='both'?'<span class="mw">'+x+'</span>':x;
