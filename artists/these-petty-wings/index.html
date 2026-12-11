@@ -706,7 +706,7 @@ var ARTISTS = {
   quote:{en:'We make music to keep cherished feelings from being forgotten.',tr:'Unutulmaya başlayan güzel hisleri korumak için müzik yapıyoruz.'},
   facts:[['genre',{en:'Indie pop, dream pop, bedroom pop',tr:'Indie pop, dream pop, bedroom pop'}]],
   links:[['Spotify','https://open.spotify.com/artist/7tBRRQRjxSOEQlbmiUmSO6'],['Apple Music','https://music.apple.com/gb/artist/lavland%C4%B1k/6770598290'],['YouTube','https://www.youtube.com/@Lavlandik'],['Instagram','https://www.instagram.com/lavlandik/']],
-  shows:[['2026-10-09','Cult House · Unplugged Cult',{en:'Cihangir, Istanbul',tr:'Cihangir, İstanbul'}]],
+  shows:[['2026-10-09','Cult House · Unplugged Cult',{en:'Cihangir, Istanbul',tr:'Cihangir, İstanbul'}],['2026-08-16','Sorvetta Ice Cream',{en:'Istanbul',tr:'İstanbul'}]],
   video:[['YouTube','@Lavlandik','https://www.youtube.com/@Lavlandik']],
   extra:[]},
  tpw:{name:'These Petty Wings',nl:'en',city:{en:'London',tr:'Londra'},genre:{en:'Electronic, experimental pop',tr:'Elektronik, deneysel pop'},hero:'#87BCF4',fg:'#1A1A1A',
@@ -728,6 +728,7 @@ var ARTISTS = {
 
 var NEWS = [
  {date:'2026-10-09',tag:{en:'Live',tr:'Konser'},title:{en:'Lavlandık at Unplugged Cult',tr:'Lavlandık, Unplugged Cult’ta'},text:{en:'An acoustic set at Cult House in Cihangir, Istanbul.',tr:'Cihangir’deki Cult House’ta akustik bir set.'},link:'#artist-lavlandik',bg:'#E9FF8A',fg:'#1A1A1A',seed:5},
+ {date:'2026-08-16',tag:{en:'Live',tr:'Konser'},title:{en:'Lavlandık at Sorvetta',tr:'Lavlandık, Sorvetta’da'},text:{en:'A summer show at Sorvetta Ice Cream, Istanbul.',tr:'Sorvetta Ice Cream’de bir yaz konseri, İstanbul.'},link:'#artist-lavlandik',bg:'#E9FF8A',fg:'#1A1A1A',seed:3},
  {date:'2026-07-31',tag:{en:'Release',tr:'Yayın'},title:{en:'Sevdiğimiz Şeyler is out',tr:'Sevdiğimiz Şeyler yayında'},text:{en:'Lavlandık’s debut album. Seven songs, out now everywhere.',tr:'Lavlandık’ın ilk albümü. Yedi şarkı, tüm platformlarda.'},link:'#release-intwed0003',bg:'#E9FF8A',fg:'#1A1A1A',seed:6},
  {date:'2026-06-12',tag:{en:'Single',tr:'Single'},title:{en:'Irgat, the first single from Sevdiğimiz Şeyler',tr:'Irgat, Sevdiğimiz Şeyler’in ilk single’ı'},text:{en:'Lavlandık open the album campaign with Irgat.',tr:'Lavlandık albüm kampanyasını Irgat ile açıyor.'},link:'#release-intwed0003',bg:'#1A1A1A',fg:'#FFFFFF',seed:8},
  {date:'2026-05-19',tag:{en:'Release',tr:'Yayın'},title:{en:'Lonely Hands Reaching is out',tr:'Lonely Hands Reaching yayında'},text:{en:'Four songs from These Petty Wings about the space between people.',tr:'These Petty Wings’ten insanlar arasındaki boşluk üzerine dört şarkı.'},link:'#release-intwed0002',bg:'#87BCF4',fg:'#1A1A1A',seed:4},
@@ -1172,7 +1173,7 @@ function journalPage(){
 }
 function aboutPage(){
   var x=t();
-  return pageHead('var(--pink)','var(--black)','INTWED',x.aTitle)
+  return pageHead('var(--pink)','var(--black)','',x.aTitle)
    +'<section class="in" style="padding-top:56px;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px 64px" id="about-body">'
    +'<p class="hd rv" style="font-size:clamp(30px,3.8vw,56px);line-height:1.08;margin:0">'+x.aLead+'</p>'
    +'<div style="display:flex;flex-direction:column;gap:20px;font-size:19px;line-height:1.55;max-width:58ch"><p class="rv" style="margin:0">'+x.aP2+'</p><p class="rv" style="margin:0">'+x.aP3+'</p></div></section>'
