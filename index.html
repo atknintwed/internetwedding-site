@@ -589,7 +589,7 @@ var T = {
     svc:[['Original score',['Composition for picture','Themes and cues','Recording and production']],['Sound design and foley',['Designed sound and effects','Foley','Atmospheres']],['Mix',['Dialogue, music and effects mix','Film, series and ad formats']],['Delivery',['Stems and M&E','Loudness specs for broadcast and streaming']]],
     work:'Selected work', all:'All projects', role:'Our role', watch:'Watch', more:'More projects', links:'Links',
     prev:'Previous project', next:'Next project',
-    ctaH:'Got a picture that needs sound?', ctaBtn:'Write to us', homeLbl:'Film, series and advertising'},
+    ctaH:'Working on a picture? Let’s talk.', ctaBtn:'Write to us', homeLbl:'Film, series and advertising'},
   meta:['Independent record label','Istanbul'],
   lede:'Internet Wedding is an independent label from Istanbul. We work with artists who don’t fit the industry’s usual moulds, wherever they live and whatever language they sing in.',
   latest:'Latest release',
@@ -604,7 +604,7 @@ var T = {
   aboutText:'Internet Wedding is a label from Istanbul for artists who make records on their own terms. We step in where the project needs help and protect the artist’s rights along the way.',
   catalogue:'Catalogue',
   sendLbl:'Submissions', sendH:'Send us your music', sendText:'We listen to everything that comes in. Tell us who you are and what you’re working on.', sendBtn:'Submission form',
-  contact:'Contact', city:'Istanbul', newsletter:'Newsletter', nlText:'New releases and listening sessions. Twice a month at most.', nlPh:'name@example.com', nlBtn:'Subscribe', nlDone:'Thanks, you’re on the list.', nlErr:'That didn’t work. Check the address and try again.',
+  contact:'Contact', city:'Istanbul', newsletter:'Newsletter', nlText:'', nlPh:'name@example.com', nlBtn:'Subscribe', nlDone:'Thanks, you’re on the list.', nlErr:'That didn’t work. Check the address and try again.',
   pattern:'Pattern',
   allReleases:'All releases', allArtists:'All artists',
   listen:'Listen', tracklist:'Tracklist', credits:'Credits', more:'More releases',
@@ -664,7 +664,7 @@ var T = {
     svc:[['Özgün müzik',['Görüntüye beste','Tema ve cue’lar','Kayıt ve prodüksiyon']],['Ses tasarımı ve foley',['Ses tasarımı ve efektler','Foley','Atmosferler']],['Miks',['Diyalog, müzik ve efekt miksi','Film, dizi ve reklam formatları']],['Teslim',['Stem’ler ve M&E','Yayın ve platformlar için loudness standartları']]],
     work:'Seçili işler', all:'Tüm işler', role:'Rolümüz', watch:'İzle', more:'Diğer işler', links:'Linkler',
     prev:'Önceki iş', next:'Sonraki iş',
-    ctaH:'Sese ihtiyacı olan bir görüntün mü var?', ctaBtn:'Bize yaz', homeLbl:'Film, dizi ve reklam'},
+    ctaH:'Görüntü sende, ses bizde.', ctaBtn:'Bize yaz', homeLbl:'Film, dizi ve reklam'},
   meta:['Bağımsız plak şirketi','İstanbul'],
   lede:'Internet Wedding, İstanbul merkezli bağımsız bir plak şirketi. Dünyanın farklı yerlerinden, sektörün alışılmış kalıplarına sığmayan bağımsız sanatçılarla çalışıyoruz.',
   latest:'Son yayın',
@@ -679,7 +679,7 @@ var T = {
   aboutText:'<span lang="en">Internet Wedding</span>, müziğini kendi istediği gibi üreten bağımsız sanatçılara alan açan bir plak şirketi. Proje boyunca ihtiyaç duyulan noktalarda devreye giriyor, sanatçıların haklarını da gözetiyoruz.',
   catalogue:'Katalog',
   sendLbl:'Başvurular', sendH:'Müziğini gönder', sendText:'Gelen her şeyi dinliyoruz. Kim olduğunu ve üzerinde çalıştığın işi anlat.', sendBtn:'Başvuru formu',
-  contact:'İletişim', city:'İstanbul', newsletter:'Bülten', nlText:'Yeni yayınlar ve dinleme etkinlikleri. Ayda en fazla iki e-posta.', nlPh:'ad@ornek.com', nlBtn:'Abone ol', nlDone:'Teşekkürler, listeye eklendin.', nlErr:'Olmadı. Adresi kontrol edip tekrar dene.',
+  contact:'İletişim', city:'İstanbul', newsletter:'Bülten', nlText:'', nlPh:'ad@ornek.com', nlBtn:'Abone ol', nlDone:'Teşekkürler, listeye eklendin.', nlErr:'Olmadı. Adresi kontrol edip tekrar dene.',
   pattern:'Desen',
   allReleases:'Tüm yayınlar', allArtists:'Tüm sanatçılar',
   listen:'Dinle', tracklist:'Parça listesi', credits:'Künye', more:'Diğer yayınlar',
@@ -1072,7 +1072,7 @@ function renderFoot(){
   document.getElementById('foot').innerHTML='<div class="in"><div class="two" style="align-items:flex-start;gap:48px">'
    +'<div class="stack" aria-label="Internet Wedding">'+LOGO_STACK_W+'</div>'
    +'<div class="fcols"><div><span class="lbl">'+x.contact+'</span><span>'+x.city+'</span><span style="user-select:all;overflow-wrap:anywhere">'+EMAIL+'</span><a href="#work-with-us" style="margin-top:8px">'+x.jNav+' →︎</a></div>'
-   +'<div><label class="lbl" for="nl">'+x.newsletter+'</label><span style="color:var(--mute-d)">'+x.nlText+'</span>'
+   +'<div><label class="lbl" for="nl">'+x.newsletter+'</label>'+(x.nlText?'<span style="color:var(--mute-d)">'+x.nlText+'</span>':'')+''
    +'<input class="nl" id="nl" type="email" placeholder="'+x.nlPh+'" autocomplete="email"><button type="button" class="btn" id="nlb" style="justify-content:center">'+x.nlBtn+'</button><span id="nlm" role="status" style="color:var(--lime)"></span></div></div></div>'
    +'<div class="fbar lbl"><span style="display:flex;align-items:center;gap:14px">'+art('iwfill',{label:'Internet Wedding',ink:'#FFFFFF',paper:'#1A1A1A'})+'<span>© 2026 <span lang="en">Internet Wedding</span></span></span>'
    +'</div></div>';
