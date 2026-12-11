@@ -72,7 +72,10 @@ img,svg{max-width:100%}
 .js .rv-d1{transition-delay:.08s}.js .rv-d2{transition-delay:.16s}.js .rv-d3{transition-delay:.24s}
 
 /* sections */
-.hero{background:var(--pink)}
+.hero{background:#1A1A1A;color:#FFFFFF;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.hero-dim{position:absolute;inset:0;background:rgba(0,0,0,.42);z-index:0;pointer-events:none}
+.hero>.in{position:relative;z-index:1}
 .hero .in{padding-top:28px;padding-bottom:56px;display:flex;flex-direction:column;gap:44px}
 .meta{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
 .hero h1{font-size:clamp(52px,10.4vw,156px);line-height:.88}
@@ -1085,7 +1088,7 @@ function home(){
   var tick=x.ticker.map(function(p){return '<span lang="'+p[0]+'">'+esc(p[1])+'</span><span aria-hidden="true">/</span>'}).join('');
   var row='<span>'+tick+'</span>';
   return ''
-  +'<section class="hero"><div class="in">'
+  +'<section class="hero"><video class="hero-bg" src="https://internetweddingmusic.com/media/hero-kokular.mp4" poster="https://internetweddingmusic.com/media/hero-kokular.jpg" muted loop playsinline'+(IWM.reduce?'':' autoplay')+' preload="auto" aria-hidden="true" tabindex="-1"></video><div class="hero-dim" aria-hidden="true"></div><div class="in">'
   +'<div class="lbl meta rv"><span>'+x.meta[0]+'</span><span>'+x.meta[1]+'</span></div>'
   +'<h1 class="hd rv" lang="'+lang+'">'+heroH1()+'</h1>'
   +'<div class="two"><p class="lede rv rv-d1">'+x.lede+'</p>'
