@@ -386,10 +386,11 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
 .ph-tr .deco-crescent{right:-34%}
 .deco-stars{right:-6%;top:44%;width:min(40vw,560px)}
 /* sayfa başlığı desenleri (11 Aralık 2026): her sayfada farklı */
-.deco-disc{right:2.5%;top:56%;width:min(17vw,250px);transform:translateY(-50%)}
-.deco-hang{right:3%;top:64px;width:min(28vw,400px)}
-.deco-hang .art{transform:rotate(180deg)}
-.deco-side{right:-20px;top:52%;width:min(19vw,250px);transform:translateY(-50%) rotate(-90deg)}
+.deco-disc{right:-12%;top:28%;width:min(40vw,560px)}
+.deco-hang{right:-17%;top:34%;width:min(56vw,800px)}
+.deco-hang .art{transform:rotate(-12deg)}
+.deco-side{right:-10%;top:-48%;width:min(60vw,840px)}
+.deco-side .art{transform:rotate(172deg)}
 .send-fig{display:flex;flex-direction:column;align-items:flex-end;gap:24px;flex:none}
 .send-fig .art{height:clamp(220px,26vw,360px);width:auto}
 .apply-stamp{width:clamp(120px,15vw,220px);flex:none}
@@ -433,10 +434,10 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
   .deco-crescent{width:120vw;right:-72%;bottom:-38%}
   .ph-tr .deco-crescent{display:none}
   .deco-stars{width:84vw;right:-34%;top:58%}
-  .deco-disc{width:28vw;right:-6%;top:auto;bottom:-16%;transform:none}
-  .deco-disc.en{display:none}
-  .deco-hang{width:34vw;right:-6%;top:auto;bottom:-6%}
-  .deco-side{width:30vw;right:-14px}
+  .hero-deco:has(.deco-disc,.deco-hang)>.in{padding-bottom:84px!important}
+  .deco-disc{width:46vw;right:-8%;top:auto;bottom:-104px}
+  .deco-hang{width:66vw;right:-12%;top:auto;bottom:-34px}
+  .deco-side{width:60vw;right:-18%;top:-40px}
   .send-fig{align-items:flex-start}
   .send-fig .art{height:200px}
   .foot .in{padding-bottom:84px}
@@ -1154,7 +1155,7 @@ try{var cv=localStorage.getItem('iw-catview');if(cv==='grid'||cv==='list')catVie
 function catalogue(){
   var x=t(), list=RELEASES.filter(function(r){return catF==='all'||r.kind===catF});
   function b(group,val,label,on){return '<button type="button" data-'+group+'="'+val+'" aria-pressed="'+(on?'true':'false')+'">'+label+'</button>'}
-  var h='<section class="hero-deco" style="background:var(--blue);border-bottom:2px solid var(--black)"><div class="deco deco-disc'+(lang==='en'?' en':'')+'">'+patDisc(4,'#1A1A1A')+'</div><div class="in" style="padding-top:22px;padding-bottom:40px;display:flex;flex-direction:column;gap:28px">'
+  var h='<section class="hero-deco" style="background:var(--blue);border-bottom:2px solid var(--black)"><div class="deco deco-disc">'+patDisc(4,'#1A1A1A')+'</div><div class="in" style="padding-top:22px;padding-bottom:40px;display:flex;flex-direction:column;gap:28px">'
    +'<div class="lbl rv" style="display:flex;justify-content:space-between;gap:16px"><a href="/" data-h="home" style="text-decoration:none">←︎ <span lang="en">Internet Wedding</span></a><span>INTWED0000–'+RELEASES[0].cat.slice(-4)+'</span></div>'
    +'<h1 class="hd rv" style="font-size:clamp(56px,11vw,168px);line-height:.95">'+x.catTitle+'</h1></div></section>'
    +'<section class="in" style="padding-top:28px;padding-bottom:80px;display:flex;flex-direction:column;gap:28px">'
