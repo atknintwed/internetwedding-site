@@ -572,7 +572,7 @@ var T = {
     fail:'Something went wrong and your application didn’t send. Please try again. If it still doesn’t work, email your CV to {mail}.'},
   nLive:'Live', nJournal:'Journal',
   liveTitle:'Live', upcomingShows:'Upcoming', pastShows:'Past', noUpcoming:'No dates announced yet. Follow the artists for new shows.',
-  jTitle:'Journal', jIntro:'News from the label, as it happens.', readOn:'Go to page', onRepeat:'On repeat', onRepeatText:'The whole catalogue in one queue, straight from the label.', playAll:'Play the catalogue',
+  jTitle:'Journal', jIntro:'News from the label, as it happens.', readOn:'Go to page', onRepeat:'On repeat', onRepeatText:'', playAll:'Play the catalogue',
   aTitle:'About', aLead:'Internet Wedding is a new-generation record label from Istanbul.',
   aP1:'We are building an ecosystem for independent artists that ignores borders of geography, language and industry habit.',
   aP2:'We work with independent artists wherever they live and whatever language they sing in. Their records are made against the odds, and too often the music disappears into the digital noise for lack of resources and industry guidance. Along the way, the meaning behind the work gets lost, and so does the protection their rights need.',
@@ -647,7 +647,7 @@ var T = {
     fail:'Bir sorun oldu ve başvurun gönderilemedi. Tekrar dene; yine olmazsa CV’ni {mail} adresine gönder.'},
   nLive:'Konserler', nJournal:'Günlük',
   liveTitle:'Konserler', upcomingShows:'Yaklaşan', pastShows:'Geçmiş', noUpcoming:'Henüz açıklanmış tarih yok. Yeni konserler için sanatçıları takip edin.',
-  jTitle:'Günlük', jIntro:'Plak şirketinden haberler.', readOn:'Sayfaya git', onRepeat:'Tekrarda', onRepeatText:'Tüm katalog tek bir sırada, doğrudan plak şirketinden.', playAll:'Kataloğu çal',
+  jTitle:'Günlük', jIntro:'Plak şirketinden haberler.', readOn:'Sayfaya git', onRepeat:'Tekrarda', onRepeatText:'', playAll:'Kataloğu çal',
   aTitle:'Hakkında', aLead:'<span lang="en">Internet Wedding</span>, İstanbul merkezli yeni jenerasyon bir plak şirketi.',
   aP1:'Coğrafi sınırları, dil bariyerlerini ve endüstriyel kalıpları reddeden küresel bir bağımsız sanatçı ekosistemi kuruyoruz.',
   aP2:'Dünyanın birçok farklı yerinden bağımsız sanatçılarla çalışıyoruz. Bağımsız sanatçıların kısıtlı imkânlarla, çoğu zaman sektörün desteği olmadan ürettikleri müzikler dijital dünyanın gürültüsünde kayboluyor. Üretimlerin arkasındaki fikir ve sanatçının anlatmak istedikleri gözden kaçıyor. Sanatçıların hakları da çoğu zaman yeterince korunmuyor.',
@@ -1171,7 +1171,7 @@ function journalPage(){
       +'<span class="hd jt">'+esc(L(n.title))+'</span><span class="jp">'+esc(L(n.text))+'</span><span class="lbl jgo">'+x.readOn+' →︎</span></span></a>'}).join('')
    +'</div></section>'
    +'<section style="background:var(--black);color:var(--white)"><div class="in two" style="padding-top:64px;padding-bottom:64px;align-items:center">'
-   +'<div style="display:flex;flex-direction:column;gap:12px"><span class="lbl rv" style="color:var(--lime)">'+x.onRepeat+'</span><p class="hd rv" style="font-size:clamp(30px,4vw,56px);line-height:1.06;margin:0">'+x.onRepeatText+'</p></div>'
+   +'<div style="display:flex;flex-direction:column;gap:12px"><span class="lbl rv" style="color:var(--lime)">'+x.onRepeat+'</span>'+(x.onRepeatText?'<p class="hd rv" style="font-size:clamp(30px,4vw,56px);line-height:1.06;margin:0">'+x.onRepeatText+'</p>':'')+'</div>'
    +'<button type="button" class="btn rv" data-play="all" style="min-height:64px;padding:0 28px;font-size:17px;flex:none">▶︎ '+x.playAll+'</button></div></section>';
   return h;
 }
