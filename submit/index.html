@@ -1348,7 +1348,7 @@ function fMedia(f,big){
   return '';
 }
 /* YouTube kapakları sitenin kendi sunucusunda (media/yt/<id>.jpg): tıklanana kadar Google'a istek gitmez. */
-function ytImg(id){return 'https://internetweddingmusic.com/media/yt/'+id+'.jpg'}
+function ytImg(id){return 'https://internetweddingmusic.com/media/yt/v-'+id+'.jpg'}  /* v- öneki: GitHub Pages _ ile başlayan dosyaları yayınlamaz */
 function vload(src,title,svc,img){
   var x=t();
   return '<button type="button" class="vload" data-src="'+esc(src)+'" data-title="'+esc(title)+'" aria-label="'+esc(x.loadVid+': '+title+' ('+x.loadNote.replace('%s',svc)+')')+'">'+(img?'<img src="'+img+'" alt="" loading="lazy" decoding="async">':'')
