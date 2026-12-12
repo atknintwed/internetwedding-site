@@ -242,8 +242,8 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
 .chip.on{background:var(--pink);border-color:var(--pink)}
 .listen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .ahero .in{padding-top:22px;padding-bottom:14px;display:flex;flex-direction:column;gap:36px}
-.ahero .ap-m{display:none}
-@media (max-width:700px){.ahero .ap-d{display:none}.ahero .ap-m{display:block}}
+.ap-m{display:none}
+@media (max-width:700px){.ap-d{display:none}.ap-m{display:block}}
 .aname{font-size:clamp(64px,15vw,240px);line-height:.86;letter-spacing:-.035em}
 .photo{aspect-ratio:4/3;max-width:100%;border:2px solid var(--black);display:flex;align-items:center;justify-content:center}
 .contact{background:var(--black);color:var(--white)}
@@ -1149,7 +1149,7 @@ function home(){
   +'<div class="lbl rv" style="display:flex;justify-content:space-between;gap:16px"><span>'+x.whatWeDo+'</span><a href="#about">'+x.work+' →︎</a></div>'
   +'<div class="svc">'+x.cols.map(function(c){return '<div class="svc-row rv"><h3 class="hd">'+c[0]+'</h3><p>'+c[1].map(function(s,i){return i?s.charAt(0).toLocaleLowerCase(lang==='tr'?'tr':'en')+s.slice(1):s}).join(', ')+'</p></div>'}).join('')+'</div>'
   +'</div></section>'
-  +'<div class="band" aria-hidden="true"><div class="in"><div class="rv">'+iwPat({kind:'sapma',per:1.6,slope:0.5,w:1200,h:232,rows:5,fg:'#FFFFFF',seed:12,cls:'wide'})+'</div></div></div>'
+  +'<div class="band" aria-hidden="true"><div class="in"><div class="rv ap-d">'+iwPat({kind:'sapma',per:1.6,slope:0.5,w:1200,h:232,rows:5,fg:'#FFFFFF',seed:12,cls:'wide'})+'</div><div class="rv ap-m">'+iwPat({kind:'sapma',per:1.6,slope:0.5,w:1200,h:600,rows:9,fg:'#FFFFFF',seed:12,cls:'wide'})+'</div></div></div>'
   +'<section class="about" id="about-sec"><div class="in two" style="align-items:flex-start;gap:56px">'
   +'<div style="display:flex;flex-direction:column;gap:24px;max-width:760px"><span class="lbl rv" style="color:var(--lime)">'+x.about+'</span><p class="hd quote-big rv">'+x.aboutBig+'</p><p class="rv" style="margin:0;font-size:18px;line-height:1.55;max-width:54ch;color:var(--mute-d)">'+x.aboutText+'</p></div>'
   +'</div></section>'
