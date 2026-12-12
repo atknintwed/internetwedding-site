@@ -898,7 +898,8 @@ function iwPat(o){
    Each row follows the scroll on its own soft spring (lower rows lag a little), so the field shears like
    something physical while moving and lines back up at rest. Ellipses swell and squeeze with the speed
    of their row, and thin out at the frame edge instead of being cut off. */
-var IWM={vis:[],io:null,target:0,lastY:0,run:false,raf:0,reduce:false,K:1};
+var IWM={vis:[],io:null,target:0,lastY:0,run:false,raf:0,reduce:false,K:1,MAXV:11,lt:0};
+/* MAXV: desenin bir karede (60 Hz) ekranda gidebileceği en çok piksel; hızlı kaydırmada sıçrama gibi görünmesin, sonra yetişir */
 /* K: desen, sayfa kaydırmasının kaçta kaçı kadar ekranda yana kayar (piksel/piksel); bütün desenlerde aynı */
 try{IWM.reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;IWM.touch=matchMedia('(hover: none)').matches;if(/[?&]still\b/.test(location.search))IWM.reduce=true}catch(e){}
 var HEROMASK=(/[?&]mask=(all|noise|glitch|both)/.exec(location.search)||[])[1]||'';
@@ -1056,17 +1057,17 @@ function iwKick(){
   var y=window.scrollY||0; IWM.target+=(y-IWM.lastY); IWM.lastY=y;
   if(!IWM.raf) IWM.raf=requestAnimationFrame(iwTick);
 }
-function iwTick(){
-  IWM.raf=0; var busy=false;
+function iwTick(now){
+  IWM.raf=0; var busy=false, dt=IWM.lt?Math.min(3,Math.max(0.25,(now-IWM.lt)/16.67)):1, cap=IWM.MAXV*dt/IWM.K; IWM.lt=now;
   for(var i=0;i<IWM.vis.length;i++){
     var s=IWM.vis[i];
     for(var r=0;r<s._rows.length;r++){
       var row=s._rows[r], tg=IWM.target+(s._lt||0), d=tg-row.tau;
       if(Math.abs(d)<0.08&&Math.abs(row.vel)<0.08){if(row.vel!==0||row.tau!==tg){row.tau=tg;row.vel=0;iwDrawRow(s,row)}continue}
-      var step=d*row.k; row.vel=row.vel*0.6+step*0.4; row.tau+=step; busy=true; iwDrawRow(s,row);
+      var step=d*(1-Math.pow(1-row.k,dt)); if(step>cap)step=cap; else if(step<-cap)step=-cap; row.vel=row.vel*0.6+step*0.4; row.tau+=step; busy=true; iwDrawRow(s,row);
     }
   }
-  if(busy) IWM.raf=requestAnimationFrame(iwTick);
+  if(busy) IWM.raf=requestAnimationFrame(iwTick); else IWM.lt=0;
 }
 var PATK={'0003':{seed:5,per:1.1,slope:-0.5},'0002':{seed:4,per:1.8,slope:0.9,dir:-1},'0001':{seed:21,per:0.9,slope:0.35,amp:0.55},'0000':{seed:7}};
 function relPat(r,size){
