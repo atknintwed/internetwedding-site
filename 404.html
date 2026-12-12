@@ -240,7 +240,9 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
 .chip{font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;margin-left:8px;padding:2px 6px;border:1.5px solid var(--black)}
 .chip.on{background:var(--pink);border-color:var(--pink)}
 .listen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.ahero .in{padding-top:22px;padding-bottom:48px;display:flex;flex-direction:column;gap:36px}
+.ahero .in{padding-top:22px;padding-bottom:0;display:flex;flex-direction:column;gap:36px}
+.ahero .ap-m{display:none}
+@media (max-width:700px){.ahero .ap-d{display:none}.ahero .ap-m{display:block}}
 .aname{font-size:clamp(64px,15vw,240px);line-height:.86;letter-spacing:-.035em}
 .photo{aspect-ratio:4/3;max-width:100%;border:2px solid var(--black);display:flex;align-items:center;justify-content:center}
 .contact{background:var(--black);color:var(--white)}
@@ -1414,7 +1416,8 @@ function artist(k){
   +'<div class="two"><p class="lede rv" style="max-width:46ch">'+L(a.bio)+'</p>'
   +(a.links.length?'<div class="rv" style="display:flex;gap:8px;flex-wrap:wrap">'+a.links.map(function(l){return '<a class="btn" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' ↗︎</a>'}).join('')+'</div>':'')
   +'</div>'
-  +'<div class="rv">'+iwPat({kind:'sapma',per:1+k.length*0.12,slope:k.length%2?0.6:-0.6,dir:k.length%2?1:-1,w:1200,h:130,rows:4,fg:a.fg,seed:k.length*5+2,cls:'wide'})+'</div>'
+  +'<div class="rv ap-d">'+iwPat({kind:'sapma',per:1+k.length*0.12,slope:k.length%2?0.6:-0.6,dir:k.length%2?1:-1,w:1200,h:130,rows:4,fg:a.fg,seed:k.length*5+2,cls:'wide'})+'</div>'
+  +'<div class="rv ap-m">'+iwPat({kind:'sapma',per:1+k.length*0.12,slope:k.length%2?0.6:-0.6,dir:k.length%2?1:-1,w:1200,h:420,rows:7,fg:a.fg,seed:k.length*5+2,cls:'wide'})+'</div>'
   +'</div></section>'
   +'<section class="in split" style="padding-top:64px;padding-bottom:64px">'
   +'<div class="photo rv" style="flex:1 1 520px;background:'+(dark?'var(--pink)':'var(--black)')+';color:'+(dark?'var(--black)':'var(--white)')+'"><span class="lbl">'+x.photo+'</span></div>'
