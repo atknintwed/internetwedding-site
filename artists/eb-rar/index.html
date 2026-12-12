@@ -1153,6 +1153,8 @@ function renderFoot(){
 
 /* Hero altındaki kayan yazı bandı. Geri açmak için true yap (12 Aralık 2026, Atakan denemesi). */
 var SHOW_TICKER=false;
+/* Ana sayfadaki What we do, desen bandı ve About bölümü (About sayfasında aynı içerik var). Geri açmak için true yap (12 Aralık 2026, Atakan). */
+var SHOW_HOME_ABOUT=false;
 function home(){
   var x=t(), latest=RELEASES[0], la=ARTISTS[latest.artist];
   var tick=x.ticker.map(function(p){return '<span lang="'+p[0]+'">'+esc(p[1])+'</span><span aria-hidden="true">/</span>'}).join('');
@@ -1170,6 +1172,7 @@ function home(){
   +Object.keys(ARTISTS).map(function(k){var a=ARTISTS[k];return '<a class="rrow rv" href="#artist-'+k+'"><span class="hd rname" lang="'+a.nl+'">'+esc(a.name)+'</span><span class="lbl rmeta mute"><span>'+esc(L(a.city))+'</span><span>'+esc(L(a.genre))+'</span></span></a>'}).join('')
   +'<div class="end"></div></div></div></section>'
   +'<section class="sec" id="sound-for-picture"><div class="in"><div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:10px"><span class="lbl">'+x.sfp.lbl+'</span><h2 class="hd h2"'+(lang==='en'?' lang="en"':'')+'>'+x.sfp.title+'</h2></div><a class="btn" href="#sfp">'+x.sfp.all+' <span aria-hidden="true">→︎</span></a></div><div class="fgrid">'+FILMS.map(ftile).join('')+'</div></div></section>'
+  +(SHOW_HOME_ABOUT?''
   +'<section id="work" style="border-bottom:2px solid var(--black)"><div class="in" style="padding-top:72px;padding-bottom:80px;display:flex;flex-direction:column;gap:28px">'
   +'<div class="lbl rv" style="display:flex;justify-content:space-between;gap:16px"><span>'+x.whatWeDo+'</span><a href="#about">'+x.work+' →︎</a></div>'
   +'<div class="svc">'+x.cols.map(function(c){return '<div class="svc-row rv"><h3 class="hd">'+c[0]+'</h3><p>'+c[1].map(function(s,i){return i?s.charAt(0).toLocaleLowerCase(lang==='tr'?'tr':'en')+s.slice(1):s}).join(', ')+'</p></div>'}).join('')+'</div>'
@@ -1178,6 +1181,7 @@ function home(){
   +'<section class="about" id="about-sec"><div class="in two" style="align-items:flex-start;gap:56px">'
   +'<div style="display:flex;flex-direction:column;gap:24px;max-width:760px"><span class="lbl rv" style="color:var(--lime)">'+x.about+'</span><p class="hd quote-big rv">'+x.aboutBig+'</p><p class="rv" style="margin:0;font-size:18px;line-height:1.55;max-width:54ch;color:var(--mute-d)">'+x.aboutText+'</p></div>'
   +'</div></section>'
+  :'')
   +'<section class="send"><div class="in two">'
   +'<div style="display:flex;flex-direction:column;gap:18px"><span class="lbl rv">'+x.sendLbl+'</span><h2 class="hd rv">'+x.sendH+'</h2><p class="rv" style="margin:0;font-size:19px;line-height:1.45;max-width:40ch">'+x.sendText+'</p></div>'
   +'<div class="send-fig rv">'+artImg('figure')+'<a class="btn dark" href="/submit/" data-h="apply" style="min-height:64px;padding:0 32px;font-size:18px">'+x.sendBtn+' →︎</a></div></div></section>';
