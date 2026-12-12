@@ -1802,6 +1802,38 @@ renderFoot(); route(false);
   window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
   top.addEventListener('focusin',function(){top.classList.remove('hide')});
 })();
+/* Türkçe sayfada İngilizce özel adlar (yayın, parça, sanatçı, film adları) büyük harfe çevrilince i→İ olmasın diye
+   metin içinde otomatik lang="en" ile işaretlenir. Türkçe adlar (tll/tl 'tr' ya da Türkçe harf içeren) dokunulmaz. */
+(function(){
+  var TRCH=/[çğıöşüÇĞİÖŞÜ]/, set={};
+  function add(x,l){ if(!x||l==='tr'||TRCH.test(x)||!/i/.test(x)) return; set[x]=1 }
+  RELEASES.forEach(function(r){ add(r.title,r.tll); (r.tracks||[]).forEach(function(t){add(t[0],r.tll)}) });
+  Object.keys(ARTISTS).forEach(function(k){ add(ARTISTS[k].name) });
+  FILMS.forEach(function(f){ add(typeof f.title==='string'?f.title:(f.title&&f.title.en),f.tl) });
+  ['Single','Singles','Internet Wedding','Sound for Picture','Submit Music','Player'].forEach(function(x){add(x)});
+  var terms=Object.keys(set).sort(function(a,b){return b.length-a.length});
+  if(!terms.length) return;
+  var re; try{ re=new RegExp('(?<![\\p{L}\\p{N}])('+terms.map(function(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')(?![\\p{L}\\p{N}])','gu') }catch(e){ return }
+  function mark(root){
+    if(document.documentElement.lang!=='tr'||!root) return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      var p=n.parentNode; if(!p||!n.nodeValue||n.nodeValue.indexOf('i')<0) return NodeFilter.FILTER_REJECT;
+      var c=p.closest&&p.closest('[lang],script,style,textarea,input,option,title');
+      if(c&&(c.tagName==='SCRIPT'||c.tagName==='STYLE'||c.tagName==='TEXTAREA'||c.tagName==='OPTION'||c.tagName==='TITLE'||c.getAttribute('lang')==='en')) return NodeFilter.FILTER_REJECT;
+      re.lastIndex=0; return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT }});
+    var list=[],n; while((n=w.nextNode())) list.push(n);
+    list.forEach(function(n){
+      var t=n.nodeValue, f=document.createDocumentFragment(), last=0, m; re.lastIndex=0;
+      while((m=re.exec(t))){ if(m.index>last) f.appendChild(document.createTextNode(t.slice(last,m.index)));
+        var sp=document.createElement('span'); sp.lang='en'; sp.textContent=m[0]; f.appendChild(sp); last=m.index+m[0].length }
+      if(last<t.length) f.appendChild(document.createTextNode(t.slice(last)));
+      n.parentNode.replaceChild(f,n);
+    });
+  }
+  var q=false; function run(){ q=false; mark(document.body) }
+  run();
+  if('MutationObserver' in window) new MutationObserver(function(){ if(!q&&document.documentElement.lang==='tr'){q=true;requestAnimationFrame(run)} }).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
 window.IWDATA={RELEASES:RELEASES,ARTISTS:ARTISTS,RSLUG:RSLUG,ASLUG:ASLUG,FILMS:FILMS};
 })();
 </script>
