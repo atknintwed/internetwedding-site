@@ -1475,10 +1475,10 @@ function artist(k){
   +(a.quote?'<span class="lbl rv">'+x.quote+'</span><p class="hd rv" style="font-size:clamp(24px,2.6vw,36px);line-height:1.15;letter-spacing:-.01em;text-transform:none">“'+L(a.quote)+'”</p>':'<span class="lbl rv">'+x.facts+'</span>')
   +'<div class="rv">'+a.facts.map(function(f){return '<div class="kv"><span class="mute">'+x[f[0]]+'</span><span>'+esc(L(f[1]))+'</span></div>'}).join('')+'<div class="end"></div></div>'
   +'</div></section>'
-  +'<section style="border-top:2px solid var(--black)"><div class="in" style="padding-top:56px;padding-bottom:64px;display:flex;flex-direction:column;gap:28px"><h2 class="hd rv" style="font-size:clamp(36px,4.6vw,68px);line-height:1">'+x.releases+'</h2><div class="grid4 g-d">'
-  +rels.map(tile).join('')+'</div>'+(rels.length?'<div class="clist g-m">'+rels.map(crow).join('')+'</div>':'')+(a.extra.length?'<div class="grid4">':'')
+  +'<section style="border-top:2px solid var(--black)"><div class="in" style="padding-top:56px;padding-bottom:64px;display:flex;flex-direction:column;gap:28px"><h2 class="hd rv" style="font-size:clamp(36px,4.6vw,68px);line-height:1">'+x.releases+'</h2>'+(rels.length?'<div class="clist g-m">'+rels.map(crow).join('')+'</div>':'')+'<div class="grid4">'
+  +rels.map(function(r){return tile(r).replace('class="tile','class="tile g-d')}).join('')
   +a.extra.map(function(e){return '<div class="tile rv"><div class="cover" style="background:var(--white);border-style:dashed"><div class="lbl" style="display:flex;justify-content:space-between"><span>'+e[0]+'</span><span>'+x.upcoming+'</span></div>'+'<div class="pfill">'+iwPat({kind:'sapma',w:340,h:220,rows:7,fg:'#1A1A1A',seed:41,cls:'fill'})+'</div>'+'<span class="hd t" lang="en">'+esc(e[1])+'</span></div></div>'}).join('')
-  +(a.extra.length?'</div>':'')+'</div></section>';
+  +'</div></div></section>';
   if(a.shows.length) h+='<section style="border-top:2px solid var(--black)"><div class="in" style="padding-top:56px;padding-bottom:72px;display:flex;flex-direction:column;gap:20px"><h2 class="hd rv" style="font-size:clamp(36px,4.6vw,68px);line-height:1">'+x.shows+'</h2><div class="rv">'
    +a.shows.map(function(s){return '<div class="kv show"><span class="hd mute" style="font-size:20px;letter-spacing:0">'+fmtDate(s[0])+'</span><span style="font-weight:500" lang="en">'+esc(s[1])+'</span><span class="mute">'+esc(L(s[2]))+'</span><span class="lbl mute">'+x.past+'</span></div>'}).join('')
    +'<div class="end"></div></div><p class="mute rv" style="margin:0">'+x.noShows+'</p></div></section>';
