@@ -1346,7 +1346,7 @@ function bindJobForm(){
 
 function fMedia(f,big){
   var R=IWM.reduce;
-  if(f.clip) return '<video src="'+f.clip+'"'+(f.still?' poster="'+f.still+'"':'')+' muted loop playsinline'+(R?'':' autoplay')+' preload="metadata" aria-hidden="true"></video>';
+  if(f.clip) return '<video src="'+f.clip+'"'+(f.still?' poster="'+f.still+'"':'')+' muted loop playsinline'+(R?'':' autoplay')+' preload="'+(R?'metadata':'auto')+'" aria-hidden="true"></video>';
   if(f.still) return '<img src="'+f.still+'" alt="" loading="lazy" decoding="async">';
   return '';
 }
@@ -1375,7 +1375,7 @@ function applyStill(){
   document.documentElement.classList.toggle('still',STILL);
   [].forEach.call(document.querySelectorAll('video'),function(v){ if(!v.loop) return;
     if(STILL||v._off) v.pause(); else vplay(v);
-    if(!v._vio&&'IntersectionObserver' in window){v._vio=new IntersectionObserver(function(es){es.forEach(function(en){v._off=!en.isIntersecting; if(v._off) v.pause(); else vplay(v)})},{rootMargin:'80px 0px'});v._vio.observe(v)} });
+    if(!v._vio&&'IntersectionObserver' in window){v._vio=new IntersectionObserver(function(es){es.forEach(function(en){v._off=!en.isIntersecting; if(v._off) v.pause(); else vplay(v)})},{rootMargin:'600px 0px'});v._vio.observe(v)} });
   [].forEach.call(document.querySelectorAll('[data-motion]'),function(b){b.textContent=STILL?t().motionOn:t().motionOff;b.hidden=!!IWM.reduce});
 }
 document.addEventListener('click',function(e){
