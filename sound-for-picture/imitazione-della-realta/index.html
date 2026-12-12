@@ -395,8 +395,8 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
 .deco-stars{right:-6%;top:44%;width:min(40vw,560px)}
 /* sayfa başlığı desenleri (11 Aralık 2026): her sayfada farklı */
 .deco-disc{right:-12%;top:28%;width:min(40vw,560px)}
-.deco-hang{right:-17%;top:34%;width:min(56vw,800px)}
-.deco-hang .art{transform:rotate(-12deg)}
+.deco-hang{right:max(-2.1vw,-32px);top:auto;bottom:min(5.4vw,80px);width:min(37.8vw,570px)}
+.deco-hang .art{transform:rotate(-27.6deg) scaleY(-1)}
 .deco-oval{right:-1%;top:50%;width:min(14vw,200px);transform:translateY(-50%) rotate(-24deg)}
 .send-fig{display:flex;flex-direction:column;align-items:flex-end;gap:24px;flex:none}
 .send-fig .art{height:clamp(220px,26vw,360px);width:auto}
@@ -443,7 +443,8 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
   .deco-stars{width:84vw;right:-34%;top:58%}
   .hero-deco:has(.deco-disc,.deco-hang)>.in{padding-bottom:84px!important}
   .deco-disc{width:46vw;right:-8%;top:auto;bottom:-104px}
-  .deco-hang{width:66vw;right:-12%;top:auto;bottom:-34px}
+  .deco-hang{width:59vw;right:-13.8%;top:auto;bottom:31px}
+  .deco-hang .art{transform:rotate(-36.3deg) scaleY(-1)}
   .deco-oval{width:17vw;right:-2%;top:50%;transform:translateY(-50%) rotate(-24deg)}
   .send-fig{align-items:flex-start}
   .send-fig .art{height:200px}
@@ -633,7 +634,7 @@ var T = {
   work:'How we work',
   whatWeDo:'What we do',
   workText:'Every project starts with a conversation about what the artist actually needs. Then we write a plan together and get to work. Some artists come to us for a producer, some for a distributor. Most need a bit of everything.',
-  cols:[['Music production',['Recording, arrangement, mixing and mastering']],['Release',['Release planning','Digital distribution','Rights and royalty registration','Contracts']],['Agency',['Creative direction, visual identity, social media, booking and partnerships']],['<span lang="en">Sound for Picture</span>',['Original score','Sound design and foley','Mix and delivery for film, series and advertising']]],
+  cols:[['Music production',['Recording, arrangement, mixing and mastering']],['Release',['Release planning','Digital distribution','Rights and royalty registration','Contracts']],['Agency',['Management, creative direction, visual identity, social media, booking and partnerships']],['<span lang="en">Sound for Picture</span>',['Original score','Sound design and foley','Mix and delivery for film, series and advertising']]],
   about:'About',
   aboutBig:'We’re here so the work of independent artists doesn’t get lost in the noise.',
   aboutText:'Internet Wedding is a label from Istanbul for artists who make records on their own terms. We step in where the project needs help and protect the artist’s rights along the way.',
@@ -654,7 +655,7 @@ var T = {
     you:'About you', youText:'Enough for us to find you and your music.',
     name:'Artist or band name', msg:'In your own words', msgHint:'Tell us about you and the music: what it’s about, where it’s going, what you need from us.', link:'Link to your music', linkHint:'Spotify, SoundCloud, Bandcamp or a private link', email:'Email', req:'Required',
     needs:'What do you need?', needsText:'Not sure? Leave it blank. Working that out together is part of what we do.',
-    n:[['Music production','Recording, arrangement, mixing and mastering.'],['Release and distribution','Release planning and distribution, with rights registration.'],['Agency','Creative direction, visual identity, social media, booking and partnerships.']],
+    n:[['Music production','Recording, arrangement, mixing and mastering.'],['Release and distribution','Release planning and distribution, with rights registration.'],['Agency','Management, creative direction, visual identity, social media, booking and partnerships.']],
     img:'Image', imgText:'Cover art or an artist photo. Optional.', upload:'Upload an image', uploadHint:'JPG or PNG, at least 1000 px, up to 5 MB', eImg:'Use a JPG or PNG under 5 MB.',
     opt:'Optional', nl:'Send me the newsletter',
     send:'Send', sendText:'We reply by email.', submit:'Send submission', cancel:'Cancel',
@@ -708,7 +709,7 @@ var T = {
   work:'Nasıl çalışıyoruz',
   whatWeDo:'Ne yapıyoruz',
   workText:'Her projeye önce sanatçının neye ihtiyaç duyduğunu konuşarak başlıyoruz. Sonra birlikte nasıl ilerleyeceğimize karar verip çalışmaya koyuluyoruz. Kimi prodüktör arayışıyla, kimi dijital dağıtım desteğiyle kapımızı çalıyor. Çoğu zaman ise biraz hepsine ihtiyaç duyuyorlar.',
-  cols:[['Müzik prodüksiyonu',['Kayıt, aranje, miks ve mastering']],['Yayın',['Yayın planı','Dijital dağıtım','Telif hakları','Sözleşmeler']],['Ajans',['Kreatif yönetim, görsel kimlik, sosyal medya, booking ve iş birlikleri']],['Film Müziği ve Ses Tasarımı',['Film, dizi ve reklam projeleri için özgün müzik','Ses tasarımı','Foley ve miks']]],
+  cols:[['Müzik prodüksiyonu',['Kayıt, aranje, miks ve mastering']],['Yayın',['Yayın planı','Dijital dağıtım','Telif hakları','Sözleşmeler']],['Ajans',['Menajerlik, kreatif yönetim, görsel kimlik, sosyal medya, booking ve iş birlikleri']],['Film Müziği ve Ses Tasarımı',['Film, dizi ve reklam projeleri için özgün müzik','Ses tasarımı','Foley ve miks']]],
   about:'Hakkında',
   aboutBig:'Bağımsız sanatçılar için, bağımsız sanatçılarla çalışıyoruz.',
   aboutText:'<span lang="en">Internet Wedding</span>, müziğini kendi istediği gibi üreten bağımsız sanatçılara alan açan bir plak şirketi. Proje boyunca ihtiyaç duyulan noktalarda devreye giriyor, sanatçıların haklarını da gözetiyoruz.',
@@ -729,7 +730,7 @@ var T = {
     you:'Seni tanıyalım', youText:'Seni ve müziğini bulmamıza yetecek kadar bilgi.',
     name:'Sanatçı ya da grup adı', msg:'Kendi sözlerinle', msgHint:'Bize kendinden ve müziğinden bahset: ne anlatıyor, nereye gidiyor, bizden ne bekliyorsun.', link:'Müziğinin linki', linkHint:'Spotify, SoundCloud, Bandcamp ya da özel bir link', email:'E-posta', req:'Zorunlu',
     needs:'Neye ihtiyacın var?', needsText:'Emin değilsen boş bırak. Bunu birlikte bulmak işimizin bir parçası.',
-    n:[['Müzik prodüksiyonu','Kayıt, aranje, miks ve mastering.'],['Yayın ve dağıtım','Yayın planı ve dağıtım, hak kayıtlarıyla birlikte.'],['Ajans','Kreatif yönetim, görsel kimlik, sosyal medya, booking ve iş birlikleri.']],
+    n:[['Müzik prodüksiyonu','Kayıt, aranje, miks ve mastering.'],['Yayın ve dağıtım','Yayın planı ve dağıtım, hak kayıtlarıyla birlikte.'],['Ajans','Menajerlik, kreatif yönetim, görsel kimlik, sosyal medya, booking ve iş birlikleri.']],
     img:'Görsel', imgText:'Kapak ya da sanatçı fotoğrafı. İsteğe bağlı.', upload:'Görsel yükle', uploadHint:'JPG ya da PNG, en az 1000 px, en fazla 5 MB', eImg:'5 MB’tan küçük bir JPG ya da PNG yükle.',
     opt:'İsteğe bağlı', nl:'Bülteni almak istiyorum',
     send:'Gönder', sendText:'Dönüşü e-postayla yapıyoruz.', submit:'Başvuruyu gönder', cancel:'Vazgeç',
