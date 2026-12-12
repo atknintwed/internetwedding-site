@@ -1324,7 +1324,8 @@ var STILL=false; try{STILL=localStorage.getItem('iw-still')==='1'}catch(e){}
 function applyStill(){
   document.documentElement.classList.toggle('still',STILL);
   [].forEach.call(document.querySelectorAll('video'),function(v){ if(!v.loop) return;
-    if(STILL) v.pause(); else if(!IWM.reduce){var p=v.play(); if(p&&p.catch)p.catch(function(){})} });
+    if(STILL||v._off) v.pause(); else if(!IWM.reduce){var p=v.play(); if(p&&p.catch)p.catch(function(){})}
+    if(!v._vio&&'IntersectionObserver' in window){v._vio=new IntersectionObserver(function(es){es.forEach(function(en){v._off=!en.isIntersecting; if(v._off) v.pause(); else if(!STILL&&!IWM.reduce){var q=v.play(); if(q&&q.catch)q.catch(function(){})}})},{rootMargin:'80px 0px'});v._vio.observe(v)} });
   [].forEach.call(document.querySelectorAll('[data-motion]'),function(b){b.textContent=STILL?t().motionOn:t().motionOff;b.hidden=!!IWM.reduce});
 }
 document.addEventListener('click',function(e){
