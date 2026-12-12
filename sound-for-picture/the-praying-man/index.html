@@ -163,8 +163,8 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
 .band .in{padding-top:56px}
 .ipat{display:block;width:100%;height:auto;flex:none}
 .ipat.cmp{position:relative;overflow:hidden;overflow:clip;contain:paint}
-/* Kaydırmaya bağlı desen (destekleyen tarayıcılarda): satırın ana kayması tarayıcının kaydırma zaman çizelgesine bağlı,
-   yay (satırların geriden gelmesi) JS ile ayrı 'translate' özelliğine yazılır. */
+/* Kaydırmaya bağlı desen (destekleyen tarayıcılarda): hareketin tamamı tarayıcının kaydırma zaman çizelgesine bağlı, JS karışmaz.
+   Her satır biraz farklı sabit hızda (alt satır %14 yavaş). */
 @keyframes iwpv{from{transform:translate3d(var(--a),0,0)}to{transform:translate3d(var(--b),0,0)}}
 .ipat.cmp.sd{view-timeline-name:--pv;view-timeline-axis:block}
 .ipat.cmp.sd .prow{animation:iwpv linear both;animation-timeline:--pv;animation-range:cover 0% cover 100%}
@@ -891,7 +891,7 @@ function iwPat(o){
   if(o.cls==='wide'){
     var rows=b.html.split('</g>').filter(function(x){return x.indexOf('<ellipse')>-1}), base=b.L+o.w+o.h, h='';
     /* kaydırmaya bağlı modda satır, desen ekrandan geçerken gidilecek yol + yay payı kadar uzun olmalı */
-    var cw=Math.max(320,window.innerWidth||1200), need=((window.innerHeight||900)*1.25+700+cw)*o.w/cw, N=IWSD?Math.ceil(Math.max(0,need-o.w)/b.L)+1:0, tot=base+N*b.L;
+    var cw=Math.max(320,window.innerWidth||1200), need=((window.innerHeight||900)*1.35+220+cw)*o.w/cw, N=IWSD?Math.ceil(Math.max(0,need-o.w)/b.L)+1:0, tot=base+N*b.L;
     rows.forEach(function(rw,ri){
       var cy=+/cy="([\d.]+)"/.exec(rw)[1], ry=+/ry="([\d.]+)"/.exec(rw)[1], top=cy-ry, gid='iwr'+(++IWUID), body=rw.replace('<g>',''), cp='';
       for(var k=1;k<=N;k++) cp+='<use href="#'+gid+'" x="'+(k*b.L).toFixed(2)+'"/>';
@@ -1019,9 +1019,11 @@ function iwScale(s){var w=s.getBoundingClientRect().width,u=s._bgm?w:(s._cmp?+s.
 function iwSdVars(s){
   var de=document.documentElement, cs=getComputedStyle(de), pad=(parseFloat(cs.scrollPaddingTop)||0)+(parseFloat(cs.scrollPaddingBottom)||0), R=(de.clientHeight||window.innerHeight||800)-pad+s.offsetHeight;
   try{var r0=s.querySelector('.prow'), an=r0&&r0.getAnimations&&r0.getAnimations()[0], tl=an&&an.timeline; if(tl&&tl.startOffset&&tl.endOffset){var q=parseFloat(tl.endOffset.toString())-parseFloat(tl.startOffset.toString()); if(q>0) R=q}}catch(e){}
-  var sg=s._v<0?-1:1, D=R*IWM.K, o0=Math.round(s._o*(s._sc||1)), M=260;
-  var a=-(o0+M)-(sg<0?D:0), b=a-sg*D;
-  s.style.setProperty('--a',a.toFixed(1)+'px'); s.style.setProperty('--b',b.toFixed(1)+'px');
+  var sg=s._v<0?-1:1, o0=Math.round(s._o*(s._sc||1)), ps=s.querySelectorAll('.prow'), n=ps.length;
+  [].forEach.call(ps,function(el,r){
+    var D=R*IWM.K*(1-0.14*(n>1?r/(n-1):0)), a=-o0-(sg<0?D:0), b=a-sg*D;
+    el.style.setProperty('--a',a.toFixed(1)+'px'); el.style.setProperty('--b',b.toFixed(1)+'px'); el.style.translate='';
+  });
 }
 function iwPrep(s){
   if(s.classList.contains('mw')){s._bgm=true;s._sc=1;s._L=+s.getAttribute('data-l');s._v=+s.getAttribute('data-v');s._o=+s.getAttribute('data-o');s._pos=s._mwTop.map(function(tp){return '0px '+tp+'px'});
@@ -1036,7 +1038,7 @@ function iwPrep(s){
   });
 }
 function iwDrawRow(s,row){
-  if(s._sd){var lg=(row.tau-IWM.target)*IWM.K*(s._v<0?-1:1), dd=s._dpr||1; lg=Math.round(lg*dd)/dd; row.el.style.translate=(-lg)+'px 0';return}
+  if(s._sd) return;
   var off=s._o+row.tau*IWM.K*(s._v<0?-1:1)/(s._sc||1); off=((off%s._L)+s._L)%s._L;
   if(s._bgm){s._pos[row.i]=(-off).toFixed(2)+'px '+row.top+'px';s.style.backgroundPosition=s._pos.join(',');return}
   if(s._cmp){var px=off*(s._sc||1), d=s._dpr||1; px=Math.round(px*d)/d; row.el.style.transform='translate3d('+(-px)+'px,0,0)';return}
@@ -1059,7 +1061,7 @@ function iwAnimInit(){
   IWM.vis=[];
   if(!still) IWM.io=new IntersectionObserver(function(es){es.forEach(function(en){var s=en.target,i=IWM.vis.indexOf(s);
     if(en.isIntersecting){if(i<0){IWM.vis.push(s);s._rows.forEach(function(rw){rw.tau=IWM.target+(s._lt||0);rw.vel=0});iwDraw(s)}}else if(i>-1)IWM.vis.splice(i,1)})},{rootMargin:'120px 0px'});
-  document.querySelectorAll('#app [data-l],#foot [data-l]').forEach(function(s){iwPrep(s);iwDraw(s);if(!still)IWM.io.observe(s)});
+  document.querySelectorAll('#app [data-l],#foot [data-l]').forEach(function(s){iwPrep(s);if(s._sd)return;iwDraw(s);if(!still)IWM.io.observe(s)});
   if(still) return;
   IWM.lastY=window.scrollY||0;
   if(!IWM.run){IWM.run=true;window.addEventListener('scroll',iwKick,{passive:true})}
