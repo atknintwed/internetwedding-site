@@ -162,7 +162,13 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
 .band{background:var(--black)}
 .band .in{padding-top:56px}
 .ipat{display:block;width:100%;height:auto;flex:none}
-.ipat.cmp{position:relative;overflow:hidden;contain:paint}
+.ipat.cmp{position:relative;overflow:hidden;overflow:clip;contain:paint}
+/* Kaydırmaya bağlı desen (destekleyen tarayıcılarda): satırın ana kayması tarayıcının kaydırma zaman çizelgesine bağlı,
+   yay (satırların geriden gelmesi) JS ile ayrı 'translate' özelliğine yazılır. */
+@keyframes iwpv{from{transform:translate3d(var(--a),0,0)}to{transform:translate3d(var(--b),0,0)}}
+.ipat.cmp.sd{view-timeline-name:--pv;view-timeline-axis:block}
+.ipat.cmp.sd .prow{animation:iwpv linear both;animation-timeline:--pv;animation-range:cover 0% cover 100%}
+.still .ipat.cmp.sd .prow{animation:none}
 .ipat.cmp .prow{position:absolute;left:0;will-change:transform;backface-visibility:hidden}
 .ipat.cmp .prow svg{display:block;width:100%;height:100%}
 .ipat.cmp{width:100vw;max-width:none;margin-left:calc(50% - 50vw)}
@@ -883,12 +889,15 @@ function iwBuild(o){
 function iwPat(o){
   var b=iwBuild(o), off=((((o.seed||0)*0.37*b.L)%b.L)+b.L)%b.L;
   if(o.cls==='wide'){
-    var rows=b.html.split('</g>').filter(function(x){return x.indexOf('<ellipse')>-1}), tot=b.L+o.w+o.h, h='';
-    rows.forEach(function(rw){
-      var cy=+/cy="([\d.]+)"/.exec(rw)[1], ry=+/ry="([\d.]+)"/.exec(rw)[1], top=cy-ry;
-      h+='<div class="prow" style="top:'+(top/o.h*100).toFixed(3)+'%;height:'+(2*ry/o.h*100).toFixed(3)+'%;width:'+(tot/o.w*100).toFixed(3)+'%"><svg viewBox="0 '+top.toFixed(2)+' '+tot.toFixed(1)+' '+(2*ry).toFixed(2)+'" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="'+(o.fg||'#1A1A1A')+'">'+rw.replace('<g>','')+'</g></svg></div>';
+    var rows=b.html.split('</g>').filter(function(x){return x.indexOf('<ellipse')>-1}), base=b.L+o.w+o.h, h='';
+    /* kaydırmaya bağlı modda satır, desen ekrandan geçerken gidilecek yol + yay payı kadar uzun olmalı */
+    var cw=Math.max(320,window.innerWidth||1200), need=((window.innerHeight||900)*1.25+700+cw)*o.w/cw, N=IWSD?Math.ceil(Math.max(0,need-o.w)/b.L)+1:0, tot=base+N*b.L;
+    rows.forEach(function(rw,ri){
+      var cy=+/cy="([\d.]+)"/.exec(rw)[1], ry=+/ry="([\d.]+)"/.exec(rw)[1], top=cy-ry, gid='iwr'+(++IWUID), body=rw.replace('<g>',''), cp='';
+      for(var k=1;k<=N;k++) cp+='<use href="#'+gid+'" x="'+(k*b.L).toFixed(2)+'"/>';
+      h+='<div class="prow" style="top:'+(top/o.h*100).toFixed(3)+'%;height:'+(2*ry/o.h*100).toFixed(3)+'%;width:'+(tot/o.w*100).toFixed(3)+'%"><svg viewBox="0 '+top.toFixed(2)+' '+tot.toFixed(1)+' '+(2*ry).toFixed(2)+'" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="'+(o.fg||'#1A1A1A')+'"><g id="'+gid+'">'+body+'</g>'+cp+'</g></svg></div>';
     });
-    return '<div class="ipat wide cmp" data-l="'+b.L.toFixed(3)+'" data-v="'+b.speed.toFixed(3)+'" data-o="'+off.toFixed(2)+'" data-t="'+tot.toFixed(1)+'" data-w="'+o.w+'" style="aspect-ratio:'+o.w+'/'+o.h+'" aria-hidden="true">'+h+'</div>';
+    return '<div class="ipat wide cmp'+(IWSD?' sd':'')+'" data-l="'+b.L.toFixed(3)+'" data-v="'+b.speed.toFixed(3)+'" data-o="'+off.toFixed(2)+'" data-t="'+tot.toFixed(1)+'" data-w="'+o.w+'" style="aspect-ratio:'+o.w+'/'+o.h+'" aria-hidden="true">'+h+'</div>';
   }
   return '<svg class="ipat'+(o.cls?' '+o.cls:'')+'" data-l="'+b.L.toFixed(3)+'" data-v="'+b.speed.toFixed(3)+'" data-o="'+off.toFixed(2)+'" viewBox="0 0 '+o.w+' '+o.h+'"'+(o.cls?' preserveAspectRatio="none"':'')+' aria-hidden="true" focusable="false"><g fill="'+(o.fg||'#1A1A1A')+'">'+b.html.replace(/<g>/g,'<g transform="translate('+(-off).toFixed(2)+' 0)">')+'</g></svg>';
 }
@@ -897,9 +906,11 @@ function iwPat(o){
    something physical while moving and lines back up at rest. Ellipses swell and squeeze with the speed
    of their row, and thin out at the frame edge instead of being cut off. */
 var IWM={vis:[],io:null,target:0,lastY:0,run:false,raf:0,reduce:false,K:1,lt:0};
+var IWUID=0, IWSD=false;
 /* Satırlar kaydırmayı kısa bir yayla izler (üst satır k=0.42, alt satır 0.24, 60 Hz karede); kaydırma durunca ~0,2 sn içinde oturur. Kaydırma konumu her karede doğrudan okunur. */
 /* K: desen, sayfa kaydırmasının kaçta kaçı kadar ekranda yana kayar (piksel/piksel); bütün desenlerde aynı */
 try{IWM.reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;IWM.touch=matchMedia('(hover: none)').matches;if(/[?&]still\b/.test(location.search))IWM.reduce=true}catch(e){}
+try{IWSD=!IWM.reduce&&!/[?&]nosd\b/.test(location.search)&&!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: --a')&&CSS.supports('view-timeline-name: --a'))}catch(e){}
 var HEROMASK=(/[?&]mask=(all|noise|glitch|both)/.exec(location.search)||[])[1]||'';
 function heroH1(){
   var w=lang==='tr'?['Senin','müziğin,','senin','kararların,','gürültüden','uzakta,','olmasını','istediğin','gibi.']:['Your','music,','your','terms,','away','from','the','noise'];
@@ -1004,12 +1015,20 @@ function mwRefresh(){var m=document.querySelectorAll('#app .mw');if(!m.length)re
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mwRefresh);
 (function(){var tm=0,lw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(tm);tm=setTimeout(mwRefresh,200)})})();
 function iwScale(s){var w=s.getBoundingClientRect().width,u=s._bgm?w:(s._cmp?+s.getAttribute('data-w'):s._W);s._sc=(w>0&&u>0)?w/u:1;s._cw=w;s._dpr=window.devicePixelRatio||1}
-(function(){var tm=0;window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(function(){document.querySelectorAll('#app [data-l],#foot [data-l]').forEach(function(s){if(s._rows){iwScale(s);iwDraw(s)}})},150)})})();
+(function(){var tm=0,lw=window.innerWidth;window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(function(){var wc=window.innerWidth!==lw;lw=window.innerWidth;document.querySelectorAll('#app [data-l],#foot [data-l]').forEach(function(s){if(s._rows){iwScale(s);if(s._sd&&wc)iwSdVars(s);iwDraw(s)}})},150)})})();
+function iwSdVars(s){
+  var de=document.documentElement, cs=getComputedStyle(de), pad=(parseFloat(cs.scrollPaddingTop)||0)+(parseFloat(cs.scrollPaddingBottom)||0), R=(de.clientHeight||window.innerHeight||800)-pad+s.offsetHeight;
+  try{var r0=s.querySelector('.prow'), an=r0&&r0.getAnimations&&r0.getAnimations()[0], tl=an&&an.timeline; if(tl&&tl.startOffset&&tl.endOffset){var q=parseFloat(tl.endOffset.toString())-parseFloat(tl.startOffset.toString()); if(q>0) R=q}}catch(e){}
+  var sg=s._v<0?-1:1, D=R*IWM.K, o0=Math.round(s._o*(s._sc||1)), M=260;
+  var a=-(o0+M)-(sg<0?D:0), b=a-sg*D;
+  s.style.setProperty('--a',a.toFixed(1)+'px'); s.style.setProperty('--b',b.toFixed(1)+'px');
+}
 function iwPrep(s){
   if(s.classList.contains('mw')){s._bgm=true;s._sc=1;s._L=+s.getAttribute('data-l');s._v=+s.getAttribute('data-v');s._o=+s.getAttribute('data-o');s._pos=s._mwTop.map(function(tp){return '0px '+tp+'px'});
     var n=s._mwTop.length;s._rows=s._mwTop.map(function(tp,r){return {i:r,top:tp,tau:IWM.target,vel:0,k:0.42-0.18*(n>1?r/(n-1):0)}});return}
   s._L=+s.getAttribute('data-l'); s._v=+s.getAttribute('data-v'); s._o=+s.getAttribute('data-o'); s._cmp=s.classList.contains('cmp'); s._W=s._cmp?0:s.viewBox.baseVal.width; s._wide=s.classList.contains('wide'); s._T=+s.getAttribute('data-t'); iwScale(s);
-  if(s._cmp){var ps=s.querySelectorAll('.prow');s._rows=[].map.call(ps,function(el,r){return {el:el,tau:IWM.target,vel:0,k:0.42-0.18*(ps.length>1?r/(ps.length-1):0)}});return}
+  if(s._cmp){var ps=s.querySelectorAll('.prow');s._rows=[].map.call(ps,function(el,r){return {el:el,tau:IWM.target,vel:0,k:0.42-0.18*(ps.length>1?r/(ps.length-1):0)}});
+    s._sd=s.classList.contains('sd'); if(s._sd) iwSdVars(s); return}
   var gs=s.querySelector('g').children, n=gs.length;
   s._rows=[].map.call(gs,function(g,r){
     return {g:g, tau:IWM.target+(s._lt||0), vel:0, k:0.42-0.18*(n>1?r/(n-1):0), ph:r*0.9,
@@ -1017,6 +1036,7 @@ function iwPrep(s){
   });
 }
 function iwDrawRow(s,row){
+  if(s._sd){var lg=(row.tau-IWM.target)*IWM.K*(s._v<0?-1:1), dd=s._dpr||1; lg=Math.round(lg*dd)/dd; row.el.style.translate=(-lg)+'px 0';return}
   var off=s._o+row.tau*IWM.K*(s._v<0?-1:1)/(s._sc||1); off=((off%s._L)+s._L)%s._L;
   if(s._bgm){s._pos[row.i]=(-off).toFixed(2)+'px '+row.top+'px';s.style.backgroundPosition=s._pos.join(',');return}
   if(s._cmp){var px=off*(s._sc||1), d=s._dpr||1; px=Math.round(px*d)/d; row.el.style.transform='translate3d('+(-px)+'px,0,0)';return}
