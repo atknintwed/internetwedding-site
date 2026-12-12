@@ -399,7 +399,7 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
 .deco-disc{right:-12%;top:28%;width:min(40vw,560px)}
 .deco-hang{right:max(-17vw,-245px);top:auto;bottom:max(-12.3vw,-177px);width:min(55.6vw,800px)}
 .deco-hang .art{transform:scaleY(-1) rotate(-12deg)}
-.deco-oval{right:-1%;top:50%;width:min(14vw,200px);transform:translateY(-50%) rotate(-24deg)}
+/* merkez eski yerinde (sağdan -1% + eski genişliğin yarısı), çap 1.5 kat (12 Aralık 2026, Atakan) */ .deco-oval{right:calc(-1% + min(7vw,100px));top:50%;width:min(21vw,300px);transform:translate(50%,-50%) rotate(-24deg)}
 .send-fig{display:flex;flex-direction:column;align-items:flex-end;gap:24px;flex:none}
 .send-fig .art{height:clamp(220px,26vw,360px);width:auto}
 .apply-stamp{width:clamp(120px,15vw,220px);flex:none}
@@ -446,7 +446,7 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
   .hero-deco:has(.deco-disc,.deco-hang)>.in{padding-bottom:84px!important}
   .deco-disc{width:46vw;right:-8%;top:auto;bottom:-104px}
   .deco-hang{width:66vw;right:-12%;top:auto;bottom:-58px}
-  .deco-oval{width:17vw;right:-2%;top:50%;transform:translateY(-50%) rotate(-24deg)}
+  .deco-oval{width:25.5vw;right:calc(-2% + 8.5vw);top:50%;transform:translate(50%,-50%) rotate(-24deg)}
   .send-fig{align-items:flex-start}
   .send-fig .art{height:200px}
   .foot .in{padding-bottom:84px}
