@@ -169,7 +169,8 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
 /* Kaydırmaya bağlı desen (destekleyen tarayıcılarda): hareketin tamamı tarayıcının kaydırma zaman çizelgesine bağlı, JS karışmaz.
    Her satır biraz farklı sabit hızda (alt satır %14 yavaş). */
 @keyframes iwpv{from{transform:translate3d(var(--a),0,0)}to{transform:translate3d(var(--b),0,0)}}
-.ipat.cmp.sd{view-timeline-name:--pv;view-timeline-axis:block}
+.ipat.cmp.sd{view-timeline-name:--pv;view-timeline-axis:block;view-timeline-inset:-140px}
+/* inset: hareket aralığı ekranın iki ucundan 140px dışarı uzar; scroll-padding (menü payı) ve iOS araç çubuğu ölü bölge yapmasın */
 .ipat.cmp.sd .prow{animation:iwpv linear both;animation-timeline:--pv;animation-range:cover 0% cover 100%}
 .still .ipat.cmp.sd .prow{animation:none}
 .ipat.cmp .prow{position:absolute;left:0;will-change:transform;backface-visibility:hidden}
@@ -894,7 +895,7 @@ function iwPat(o){
   if(o.cls==='wide'){
     var rows=b.html.split('</g>').filter(function(x){return x.indexOf('<ellipse')>-1}), base=b.L+o.w+o.h, h='';
     /* kaydırmaya bağlı modda satır, desen ekrandan geçerken gidilecek yol + yay payı kadar uzun olmalı */
-    var cw=Math.max(320,window.innerWidth||1200), need=((window.innerHeight||900)*1.35+220+cw)*o.w/cw, N=IWSD?Math.ceil(Math.max(0,need-o.w)/b.L)+1:0, tot=base+N*b.L;
+    var cw=Math.max(320,window.innerWidth||1200), need=((window.innerHeight||900)*1.4+560+cw)*o.w/cw, N=IWSD?Math.ceil(Math.max(0,need-o.w)/b.L)+1:0, tot=base+N*b.L;
     rows.forEach(function(rw,ri){
       var cy=+/cy="([\d.]+)"/.exec(rw)[1], ry=+/ry="([\d.]+)"/.exec(rw)[1], top=cy-ry, gid='iwr'+(++IWUID), body=rw.replace('<g>',''), cp='';
       for(var k=1;k<=N;k++) cp+='<use href="#'+gid+'" x="'+(k*b.L).toFixed(2)+'"/>';
@@ -1020,7 +1021,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mwRefresh);
 function iwScale(s){var w=s.getBoundingClientRect().width,u=s._bgm?w:(s._cmp?+s.getAttribute('data-w'):s._W);s._sc=(w>0&&u>0)?w/u:1;s._cw=w;s._dpr=window.devicePixelRatio||1}
 (function(){var tm=0,lw=window.innerWidth;window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(function(){var wc=window.innerWidth!==lw;lw=window.innerWidth;document.querySelectorAll('#app [data-l],#foot [data-l]').forEach(function(s){if(s._rows){iwScale(s);if(s._sd&&wc)iwSdVars(s);iwDraw(s)}})},150)})})();
 function iwSdVars(s){
-  var de=document.documentElement, cs=getComputedStyle(de), pad=(parseFloat(cs.scrollPaddingTop)||0)+(parseFloat(cs.scrollPaddingBottom)||0), R=(de.clientHeight||window.innerHeight||800)-pad+s.offsetHeight;
+  var de=document.documentElement, cs=getComputedStyle(de), R=(de.clientHeight||window.innerHeight||800)+280+s.offsetHeight;
   try{var r0=s.querySelector('.prow'), an=r0&&r0.getAnimations&&r0.getAnimations()[0], tl=an&&an.timeline; if(tl&&tl.startOffset&&tl.endOffset){var q=parseFloat(tl.endOffset.toString())-parseFloat(tl.startOffset.toString()); if(q>0) R=q}}catch(e){}
   var sg=s._v<0?-1:1, o0=Math.round(s._o*(s._sc||1)), ps=s.querySelectorAll('.prow'), n=ps.length;
   [].forEach.call(ps,function(el,r){
