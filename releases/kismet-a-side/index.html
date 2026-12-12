@@ -1846,6 +1846,23 @@ renderFoot(); route(false);
   run();
   if('MutationObserver' in window) new MutationObserver(function(){ if(!q&&document.documentElement.lang==='tr'){q=true;requestAnimationFrame(run)} }).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
+/* About başlığındaki oval desen: merkez sabit, sol kenarı EN/TR kutusunun sol kenarına hizalı (12 Aralık 2026, Atakan).
+   Oval 400x600, -24° dönük: yatay yarı genişlik = 0.549 x genişlik. Dil kutusu menüyle aynı satırda değilse (dar ekran) CSS'teki boyut kalır. */
+(function(){
+  var q=false;
+  function fit(){ q=false;
+    var d=document.querySelector('.deco-oval'), g=document.querySelector('.top .lang')||document.querySelector('.lang'); if(!d) return;
+    d.style.width='';
+    if(!g||innerWidth<=900) return;
+    var L=g.getBoundingClientRect().left; if(L<innerWidth*0.5) return;
+    var b=d.getBoundingClientRect(), C=b.left+b.width/2;
+    if(C>L) d.style.width=((C-L)/0.549).toFixed(1)+'px';
+  }
+  function req(){ if(!q){q=true;requestAnimationFrame(fit)} }
+  addEventListener('resize',req);
+  if('MutationObserver' in window) new MutationObserver(req).observe(document.getElementById('app')||document.body,{childList:true});
+  req();
+})();
 window.IWDATA={RELEASES:RELEASES,ARTISTS:ARTISTS,RSLUG:RSLUG,ASLUG:ASLUG,FILMS:FILMS};
 })();
 </script>
