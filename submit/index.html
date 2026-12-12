@@ -74,7 +74,7 @@ img,svg{max-width:100%}
 .js .rv-d1{transition-delay:.08s}.js .rv-d2{transition-delay:.16s}.js .rv-d3{transition-delay:.24s}
 
 /* sections */
-/* Video ve kapak gelene kadar kapağın küçük bulanık hâli (1 KB, sayfanın içinde) görünür; siyah ekran kalmaz (12 Aralık 2026). */ .hero{background:#1A1A1A;color:#FFFFFF;position:relative;overflow:hidden}
+/* Video ve kapak gelene kadar kapağın küçük bulanık hâli (1 KB, sayfanın içinde) görünür; siyah ekran kalmaz (12 Aralık 2026). */ .hero{background:#1A1A1A url(https://internetweddingmusic.com/media/hero-kokular.jpg) center/cover no-repeat;color:#FFFFFF;position:relative;overflow:hidden}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
 .hero-dim{position:absolute;inset:0;background:rgba(0,0,0,.42);z-index:0;pointer-events:none}
 .hero>.in{position:relative;z-index:1}
@@ -1883,7 +1883,8 @@ renderFoot(); route(false);
 (function(){
   function arm(){ document.querySelectorAll('.hero-bg:not([data-f])').forEach(function(v){
     v.setAttribute('data-f','1'); var b=v.parentNode.querySelector('.hero-blur'), f=false;
-    var done=function(){ if(f||!b) return; f=true; requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('gone')})}) };
+    var go=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('gone')})})};
+    var done=function(){ if(f||!b) return; f=true; if(v.requestVideoFrameCallback&&!v.paused){var t=setTimeout(go,600);v.requestVideoFrameCallback(function(){clearTimeout(t);go()})} else go() };
     /* bulanıklık ancak video gerçekten oynarken söner; video oynamıyorsa (hareket azaltma) kapak görseli yüklenince */
     if(!v.paused&&v.readyState>=3) return done();
     v.addEventListener('playing',done,{once:true});
