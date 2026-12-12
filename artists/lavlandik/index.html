@@ -389,8 +389,7 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
 .deco-disc{right:-12%;top:28%;width:min(40vw,560px)}
 .deco-hang{right:-17%;top:34%;width:min(56vw,800px)}
 .deco-hang .art{transform:rotate(-12deg)}
-.deco-side{right:-10%;top:-48%;width:min(60vw,840px)}
-.deco-side .art{transform:rotate(172deg)}
+.deco-oval{right:-1%;top:50%;width:min(14vw,200px);transform:translateY(-50%) rotate(-24deg)}
 .send-fig{display:flex;flex-direction:column;align-items:flex-end;gap:24px;flex:none}
 .send-fig .art{height:clamp(220px,26vw,360px);width:auto}
 .apply-stamp{width:clamp(120px,15vw,220px);flex:none}
@@ -437,7 +436,7 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
   .hero-deco:has(.deco-disc,.deco-hang)>.in{padding-bottom:84px!important}
   .deco-disc{width:46vw;right:-8%;top:auto;bottom:-104px}
   .deco-hang{width:66vw;right:-12%;top:auto;bottom:-34px}
-  .deco-side{width:60vw;right:-18%;top:-40px}
+  .deco-oval{width:17vw;right:-2%;top:50%;transform:translateY(-50%) rotate(-24deg)}
   .send-fig{align-items:flex-start}
   .send-fig .art{height:200px}
   .foot .in{padding-bottom:84px}
@@ -828,6 +827,7 @@ function art(name,o){o=o||{};var a=ART[name];
   return '<svg class="art art-'+name+(o.cls?' '+o.cls:'')+'" viewBox="0 0 '+a.w+' '+a.h+'"'+(o.label?' role="img" aria-label="'+o.label+'"':' aria-hidden="true"')+' focusable="false">'
    +(a.wf?'<path d="'+a.wf+'" fill="'+(o.paper||'#FFFFFF')+'"/>':'')+'<path d="'+a.k+'" fill="'+(o.ink||'#1A1A1A')+'" fill-rule="evenodd"/>'+(a.kn?'<path d="'+a.kn+'" fill="'+(o.ink||'#1A1A1A')+'"/>':'')+(a.kp?'<path d="'+a.kp+'" fill="'+(o.paper||'#FFFFFF')+'"/>':'')+'</svg>';
 }
+function patOval(seed,ink){var b=iwBuild({w:400,h:600,rows:13,seed:seed}),id='po'+seed; return '<svg class="art" viewBox="0 0 400 600" aria-hidden="true" focusable="false"><defs><clipPath id="'+id+'"><ellipse cx="200" cy="300" rx="200" ry="300"/></clipPath></defs><g clip-path="url(#'+id+')" fill="'+ink+'">'+b.html+'</g></svg>';}
 function patDisc(seed,ink){
   var b=iwBuild({w:600,h:600,rows:11,seed:seed}), id='pd'+seed;
   return '<svg class="art" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><defs><clipPath id="'+id+'"><circle cx="300" cy="300" r="300"/></clipPath></defs><g clip-path="url(#'+id+')" fill="'+ink+'">'+b.html+'</g></svg>';
@@ -1211,7 +1211,7 @@ function journalPage(){
 }
 function aboutPage(){
   var x=t();
-  return pageHead('var(--pink)','var(--black)','',x.aTitle,'','<div class="deco deco-side">'+art('crescent')+'</div>')
+  return pageHead('var(--pink)','var(--black)','',x.aTitle,'','<div class="deco deco-oval">'+patOval(7,'#1A1A1A')+'</div>')
    +'<section class="in" style="padding-top:56px;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px 64px" id="about-body">'
    +'<p class="hd rv" style="font-size:clamp(30px,3.8vw,56px);line-height:1.08;margin:0">'+x.aLead+'</p>'
    +'<div style="display:flex;flex-direction:column;gap:20px;font-size:19px;line-height:1.55;max-width:58ch"><p class="rv" style="margin:0">'+x.aP2+'</p><p class="rv" style="margin:0">'+x.aP3+'</p></div></section>'
