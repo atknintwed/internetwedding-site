@@ -1163,7 +1163,7 @@ function home(){
   var row='<span>'+tick+'</span>';
   return ''
   +'<section class="hero"><video class="hero-bg" src="https://internetweddingmusic.com/media/hero-kokular.mp4" poster="https://internetweddingmusic.com/media/hero-kokular.jpg" muted loop playsinline'+(IWM.reduce?'':' autoplay')+' preload="auto" aria-hidden="true" tabindex="-1"></video><div class="hero-dim" aria-hidden="true"></div><div class="in">'
-  +'<div class="lbl meta rv"><span>'+x.meta[0]+'</span><span>'+x.meta[1]+'</span></div>'
+  +'<div class="lbl meta"><span>'+x.meta[0]+'</span><span>'+x.meta[1]+'</span></div>'
   +'<h1 class="hd rv" lang="'+lang+'">'+heroH1()+'</h1>'
   +'<div class="two"><p class="lede rv rv-d1">'+x.lede+'</p>'
   +'<a class="latest rv rv-d2" href="#release-'+latest.id+'"><span class="sq" aria-hidden="true" style="background:'+latest.bg+(latest.img?';padding:0':'')+'">'+(latest.img?cimg(latest):'<span class="pfill" style="width:100%">'+(function(p){return iwPat({kind:'sapma',seed:p.seed,per:p.per,slope:p.slope,dir:p.dir,amp:p.amp,w:60,h:60,rows:4,fg:latest.fg,cls:'fill'})})(PATK[latest.cat.slice(-4)]||{seed:3})+'</span>')+'</span><span style="display:flex;flex-direction:column;gap:2px"><span class="lbl" style="color:var(--lime)">'+x.latest+'</span><span class="hd" lang="'+latest.tl+'" style="font-size:22px;letter-spacing:0;line-height:1.1">'+esc(latest.title)+'</span><span style="font-size:14px">'+nm(latest.artist)+' · '+kindTxt(latest.kind)+' · '+fmtDate(latest.date)+'</span></span></a></div>'
