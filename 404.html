@@ -138,6 +138,10 @@ img,svg{max-width:100%}
 .vbox{aspect-ratio:16/9;border:2px solid var(--black);background:var(--black)}
 .vbox iframe{width:100%;height:100%;border:0;display:block}
 .vbox{position:relative}
+.vitem{display:flex;flex-direction:column;gap:10px;min-width:0}
+.vcap{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.vcap-t{font-size:clamp(18px,1.6vw,22px);line-height:1.2}
+.vcap-k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 /* videolar tıklayınca yüklenir (denetim md. 5) */
 .vload{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:var(--black);color:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;font:inherit;z-index:1}
 .vload img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
@@ -1355,6 +1359,10 @@ function fMedia(f,big){
 }
 /* YouTube kapakları sitenin kendi sunucusunda (media/yt/<id>.jpg): tıklanana kadar Google'a istek gitmez. */
 function ytImg(id){return 'https://internetweddingmusic.com/media/yt/v-'+id+'.jpg'}  /* v- öneki: GitHub Pages _ ile başlayan dosyaları yayınlamaz */
+/* Video kutusunun altındaki ad satırı (13 Aralık 2026, Atakan): parça adı sitedeki tracklist yazımıyla, türü dile göre. */
+var VNAMES={'SAYfy_eotOI':['Kokular','live'],'_GrZrZXgir4':['UYANDIM','mv'],'p2RK-LA2q10':['Home, Trees etc.','mv'],'i_lzu6dO2DE':['Goldenfish','mv'],'Txbgqhrx9-A':['All of That Wants Your Longing','mv']};
+function vcap(id){var n=VNAMES[id];if(!n)return '';var k={mv:{en:'Music video',tr:'Klip'},live:{en:'Live acoustic',tr:'Canlı akustik'}}[n[1]];return '<p class="vcap"><span class="vcap-t">'+esc(n[0])+'</span><span class="vcap-k">'+esc(L(k))+'</span></p>'}
+function vtitle(id,fb){var n=VNAMES[id];return n?n[0]:fb}
 function vload(src,title,svc,img){
   var x=t();
   return '<button type="button" class="vload" data-src="'+esc(src)+'" data-title="'+esc(title)+'" aria-label="'+esc(x.loadVid+': '+title+' ('+x.loadNote.replace('%s',svc)+')')+'">'+(img?'<img src="'+img+'" alt="" loading="lazy" decoding="async">':'')
@@ -1458,7 +1466,7 @@ function release(r){
   if(r.tracks.length) h+='<div class="rv"><span class="lbl" style="display:block;padding-bottom:8px">'+x.tracklist+'</span>'+r.tracks.map(function(tr,i){var tag=tr[2]==='single'?'<span class="chip">'+x.single+'</span>':tr[2]==='focus'?'<span class="chip on">'+x.focus+'</span>':'';return '<div class="trk"><span class="lbl mute">'+String(i+1).padStart(2,'0')+'</span><span style="font-weight:500"><span lang="'+r.tll+'">'+esc(tr[0])+'</span>'+tag+'</span><span style="font-variant-numeric:tabular-nums">'+tr[1]+'</span></div>'}).join('')+'<div class="end"></div></div>';
   h+='<div class="rv"><span class="lbl" style="display:block;padding-bottom:8px">'+x.credits+'</span>'+r.credits.map(function(c){return '<div class="kv"><span class="mute">'+L(c[0])+'</span><span>'+esc(L(c[1]))+'</span></div>'}).join('')+'<div class="end"></div></div>';
   h+='</div></section>'
-  if(r.videos&&r.videos.length) h+='<section class="in vids" style="padding-bottom:80px;display:flex;flex-direction:column;gap:16px"><div class="lbl rv" style="display:flex;justify-content:space-between;gap:16px;border-top:2px solid var(--black);padding-top:12px"><span>'+x.watch+'</span><span>'+x.mvids+'</span></div><div class="vgrid">'+r.videos.map(function(v){return '<div class="vbox rv">'+vload('https://www.youtube-nocookie.com/embed/'+v+'?rel=0&autoplay=1',r.title+' – YouTube','YouTube',ytImg(v))+'</div>'}).join('')+'</div></section>';
+  if(r.videos&&r.videos.length) h+='<section class="in vids" style="padding-bottom:80px;display:flex;flex-direction:column;gap:16px"><div class="lbl rv" style="display:flex;justify-content:space-between;gap:16px;border-top:2px solid var(--black);padding-top:12px"><span>'+x.watch+'</span><span>'+x.mvids+'</span></div><div class="vgrid">'+r.videos.map(function(v){return '<div class="vitem rv"><div class="vbox">'+vload('https://www.youtube-nocookie.com/embed/'+v+'?rel=0&autoplay=1',vtitle(v,r.title)+' – YouTube','YouTube',ytImg(v))+'</div>'+vcap(v)+'</div>'}).join('')+'</div></section>';
   +'<section style="border-top:2px solid var(--black)"><div class="in" style="padding-top:56px;padding-bottom:80px;display:flex;flex-direction:column;gap:28px"><h2 class="hd rv" style="font-size:clamp(32px,4vw,56px);line-height:1">'+x.more+'</h2><div class="grid4">'+RELEASES.filter(function(o){return o!==r}).map(tile).join('')+'</div></div></section>';
   var ri=RELEASES.indexOf(r), pr=RELEASES[(ri-1+RELEASES.length)%RELEASES.length], nx=RELEASES[(ri+1)%RELEASES.length];
   h+=pager('#release-'+pr.id,x.prevRel,pr.title,pr.tl,'#release-'+nx.id,x.nextRel,nx.title,nx.tl);
@@ -1491,7 +1499,7 @@ function artist(k){
    +'<div class="end"></div></div><p class="mute rv" style="margin:0">'+x.noShows+'</p></div></section>';
   /* Sanatçının yayınlarındaki YouTube videoları sanatçı sayfasında da gömülü (tıklayınca yüklenir). */
   var avids=[]; rels.forEach(function(r){(r.videos||[]).forEach(function(v){avids.push([v,r.title])})});
-  if(avids.length) h+='<section style="border-top:2px solid var(--black)"><div class="in vids" style="padding-top:56px;padding-bottom:72px;display:flex;flex-direction:column;gap:20px"><div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><h2 class="hd" style="font-size:clamp(36px,4.6vw,68px);line-height:1">'+x.watch+'</h2><span class="lbl mute">'+x.mvids+'</span></div><div class="vgrid">'+avids.map(function(v){return '<div class="vbox rv">'+vload('https://www.youtube-nocookie.com/embed/'+v[0]+'?rel=0&autoplay=1',v[1]+' – YouTube','YouTube',ytImg(v[0]))+'</div>'}).join('')+'</div></div></section>';
+  if(avids.length) h+='<section style="border-top:2px solid var(--black)"><div class="in vids" style="padding-top:56px;padding-bottom:72px;display:flex;flex-direction:column;gap:20px"><div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><h2 class="hd" style="font-size:clamp(36px,4.6vw,68px);line-height:1">'+x.watch+'</h2><span class="lbl mute">'+x.mvids+'</span></div><div class="vgrid">'+avids.map(function(v){return '<div class="vitem rv"><div class="vbox">'+vload('https://www.youtube-nocookie.com/embed/'+v[0]+'?rel=0&autoplay=1',vtitle(v[0],v[1])+' – YouTube','YouTube',ytImg(v[0]))+'</div>'+vcap(v[0])+'</div>'}).join('')+'</div></div></section>';
   h+='<section class="contact"><div class="in two"><div style="display:flex;flex-direction:column;gap:12px"><span class="lbl rv" style="color:var(--lime)">'+x.labelContact+'</span>'
   +'<p class="hd rv" style="font-size:clamp(30px,4vw,56px);line-height:1.06">'+(lang==='en'?x.workWith+nm(k):nm(k)+' ile çalışmak için')+'</p></div>'
   +'<span class="rv" style="font-size:18px;user-select:all;overflow-wrap:anywhere">'+EMAIL+'</span></div></section>';
