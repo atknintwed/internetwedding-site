@@ -579,7 +579,7 @@ html.ldr-on .ldr{display:flex}
   function done(){ if(fin) return; fin=true; disp=1; draw(); setTimeout(function(){ el.classList.add('out'); d.classList.remove('ldr-on'); window.IWLDR=true;
       [].forEach.call(document.querySelectorAll('video.hero-bg'),function(v){ if(v.paused&&v.autoplay){ try{ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}) }catch(e){} } });
       [].forEach.call(document.querySelectorAll('video[data-ldr]'),function(v){ v.removeAttribute('data-ldr'); v.preload='auto'; v.autoplay=true; try{ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}) }catch(e){} });
-      try{ document.dispatchEvent(new Event('iw-ldr-done')) }catch(e){}
+      (window.IWLOG=window.IWLOG||[]).push((performance.now()/1000).toFixed(1)+' ekran kalkıyor'); try{ document.dispatchEvent(new Event('iw-ldr-done')) }catch(e){}
       setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el) },rm?0:750) },rm?0:280) }
   function tick(){ if(fin) return; var now=Date.now(), dt=Math.min(now-lt,60), R=real(); lt=now;
     disp=Math.min(R,1,disp+dt/MIN); draw();
@@ -2009,18 +2009,22 @@ renderFoot(); route(false);
 /* Video teşhis kutusu: yalnız adreste ?vdbg varsa görünür (15 Aralık 2026) */
 function vdbg(v){ var box=document.getElementById('vdbg'); if(!box){ box=document.createElement('pre'); box.id='vdbg'; box.style.cssText='position:fixed;left:8px;bottom:8px;z-index:300;margin:0;max-width:calc(100vw - 16px);background:#1A1A1A;color:#E9FF8A;font:12px/1.35 ui-monospace,Menlo,monospace;padding:8px 10px;white-space:pre-wrap;pointer-events:none'; document.body.appendChild(box) }
   var ev=[], t0=Date.now(); ['loadstart','loadedmetadata','loadeddata','canplay','canplaythrough','play','playing','pause','waiting','stalled','suspend','error','ended'].forEach(function(n){ v.addEventListener(n,function(){ ev.push(((Date.now()-t0)/1000).toFixed(1)+' '+n); if(ev.length>14) ev.shift() }) });
-  function up(){ var src=v.currentSrc||v.getAttribute('src')||'(yok)'; box.textContent='UA: '+navigator.userAgent.replace(/^Mozilla\/5\.0 /,'')+'\nsrc: '+src.slice(0,40)+'\nreadyState '+v.readyState+' | paused '+v.paused+' | muted '+v.muted+' | t '+v.currentTime.toFixed(2)+'\nautoplay '+v.autoplay+' | play() hata: '+(v._perr||'-')+' | video hata: '+(v.error?v.error.code:'-')+'\nekran: '+(document.documentElement.classList.contains('ldr-on')?'açık':'kalktı')+' | hareketi durdur: '+document.documentElement.classList.contains('still')+'\n'+ev.join('\n') }
+  function up(){ var src=v.currentSrc||v.getAttribute('src')||'(yok)'; box.textContent='UA: '+navigator.userAgent.replace(/^Mozilla\/5\.0 /,'')+'\nsrc: '+src.slice(0,40)+'\nreadyState '+v.readyState+' | paused '+v.paused+' | muted '+v.muted+' | t '+v.currentTime.toFixed(2)+'\nautoplay '+v.autoplay+' | play() hata: '+(v._perr||'-')+' | video hata: '+(v.error?v.error.code:'-')+'\nekran: '+(document.documentElement.classList.contains('ldr-on')?'açık':'kalktı')+' | bulanıklık: '+((document.querySelector('.hero-blur')||{classList:{contains:function(){return false}}}).classList.contains('gone')?'söndü':'VAR')+'\n— adımlar: '+(window.IWLOG||[]).join(' / ')+' | hareketi durdur: '+document.documentElement.classList.contains('still')+'\n'+ev.join('\n') }
   setInterval(up,500); up() }
 (function(){
   function arm(){ document.querySelectorAll('.hero-bg:not([data-f])').forEach(function(v){
     v.setAttribute('data-f','1'); var b=v.parentNode.querySelector('.hero-blur'), f=false;
     v.muted=true; v.defaultMuted=true; v.playsInline=true;
     if(/[?&]vdbg\b/.test(location.search)) vdbg(v);
-    var go0=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('gone')})})};
+    var L=function(x){ (window.IWLOG=window.IWLOG||[]).push(((performance.now()/1000).toFixed(1))+' '+x) };
+    var go0=function(){ L('blur söner'); b.classList.add('gone') };
     /* açılış ekranı sürüyorsa bulanıklık ekran kalkınca söner: video bulanık başlar, yavaşça netleşir (15 Aralık 2026, Atakan) */
-    var go=function(){ if(document.documentElement.classList.contains('ldr-on')) document.addEventListener('iw-ldr-done',function(){setTimeout(go0,250)},{once:true}); else go0() };
+    var go=function(){ if(document.documentElement.classList.contains('ldr-on')){ L('blur: ekran bekleniyor'); document.addEventListener('iw-ldr-done',function(){ L('blur: ekran kalktı'); setTimeout(go0,250)},{once:true}) } else go0() };
+    /* güvenlik ağı: ekran kalktıktan sonra video gerçekten ilerliyorsa bulanıklık her durumda söner (Safari'de kalıyordu, 15 Aralık 2026) */
+    var lastT=-1, tries=0, wd=setInterval(function(){ if(!b.isConnected||b.classList.contains('gone')){clearInterval(wd);return} if(document.documentElement.classList.contains('ldr-on')) return; if(v.paused&&v.readyState>=2&&tries<20){ tries++; L('durmuş, play() '+tries); try{ var pp=v.play(); if(pp&&pp.then) pp.then(function(){L('play() tamam')},function(e){L('play() red: '+(e&&e.name))}) }catch(e){ L('play() hata: '+e.name) } } if(!v.paused&&v.readyState>=3&&v.currentTime>0&&lastT>=0&&v.currentTime!==lastT){ L('blur: güvenlik ağı'); f=true; clearInterval(wd); go0() } lastT=v.currentTime },500);
+    L('arm');
     if(v.hasAttribute('data-wait')&&window.IWHVA) window.IWHVA();
-    var done=function(){ if(f||!b) return; f=true; if(v.requestVideoFrameCallback&&!v.paused){var t=setTimeout(go,600);v.requestVideoFrameCallback(function(){clearTimeout(t);go()})} else go() };
+    var done=function(){ if(f||!b) return; f=true; L('done (rVFC '+(!!v.requestVideoFrameCallback)+')'); if(v.requestVideoFrameCallback&&!v.paused){var t=setTimeout(go,600);v.requestVideoFrameCallback(function(){clearTimeout(t);go()})} else go() };
     /* bulanıklık ancak video gerçekten oynarken söner; video oynamıyorsa (hareket azaltma) kapak görseli yüklenince */
     if(!v.paused&&v.readyState>=3) return done();
     v.addEventListener('playing',done,{once:true});
