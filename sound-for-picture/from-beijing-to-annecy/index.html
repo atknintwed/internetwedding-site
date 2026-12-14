@@ -564,14 +564,15 @@ html.ldr-on .ldr{display:flex}
   addEventListener('load',function(){ ld=true });
   function real(){ if(Date.now()-t0>=MAX) return 1;
     var v=document.querySelector('.hero-bg');
-    if(ld&&!v) return 1;
-    var r=.06+(dom?.12:0)+(fnt?.07:0)+(ld?.05:0)+.65*vf;
-    if(v&&vdone&&(v.readyState>=3||v.error||!v.autoplay)&&ld) return 1;
+    if(dom&&fnt&&!v&&document.getElementById('app')&&document.getElementById('app').children.length) return 1;
+    var r=.06+(dom?.12:0)+(fnt?.07:0)+.7*vf;
+    if(v&&vdone&&dom&&fnt&&(v.readyState>=3||v.error||!v.autoplay)) return 1;
     return Math.min(.97,r) }
   /* gösterge sabit hızla, eşit adımlarla dolar (20 kare, her kare %5); arkadaki yükleme gerideyse bekler, hızlanmaz (15 Aralık 2026, Atakan) */
   function draw(){ var n=Math.floor(disp*20+1e-6); if(n===shown) return; shown=n; P.textContent=('00'+n*5).slice(-3)+'%'; for(var i=0;i<20;i++) C[i].className=i<n?'on':'' }
   function done(){ if(fin) return; fin=true; disp=1; draw(); setTimeout(function(){ el.classList.add('out'); d.classList.remove('ldr-on'); window.IWLDR=true;
       [].forEach.call(document.querySelectorAll('video.hero-bg'),function(v){ if(v.paused&&v.autoplay){ try{ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}) }catch(e){} } });
+      [].forEach.call(document.querySelectorAll('video[data-ldr]'),function(v){ v.removeAttribute('data-ldr'); v.preload='auto'; v.autoplay=true; try{ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}) }catch(e){} });
       try{ document.dispatchEvent(new Event('iw-ldr-done')) }catch(e){}
       setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el) },rm?0:750) },rm?0:280) }
   function tick(){ if(fin) return; var now=Date.now(), dt=Math.min(now-lt,60), R=real(); lt=now;
@@ -1437,7 +1438,8 @@ function bindJobForm(){
 
 function fMedia(f,big){
   var R=IWM.reduce;
-  if(f.clip) return '<video src="'+f.clip+'"'+(f.still?' poster="'+f.still+'"':'')+' muted loop playsinline'+(R?'':' autoplay')+' preload="'+(R?'metadata':'auto')+'" aria-hidden="true"></video>';
+  /* açılış ekranı sürerken film klipleri inmez, hero videosu önce iner; ekran kalkınca başlar (15 Aralık 2026) */ var D=!R&&document.documentElement.classList.contains('ldr-on');
+  if(f.clip) return '<video src="'+f.clip+'"'+(f.still?' poster="'+f.still+'"':'')+' muted loop playsinline'+(R||D?'':' autoplay')+(D?' data-ldr="1"':'')+' preload="'+(R?'metadata':(D?'none':'auto'))+'" aria-hidden="true"></video>';
   if(f.still) return '<img src="'+f.still+'" alt="" loading="lazy" decoding="async">';
   return '';
 }
