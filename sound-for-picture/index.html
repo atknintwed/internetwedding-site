@@ -181,7 +181,7 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
 .ipat.cmp{width:100vw;max-width:none;margin-left:calc(50% - 50vw)}
 .pfill{flex:1 1 auto;min-height:0;display:flex;contain:layout paint}
 .pfill .ipat{height:100%;width:100%}
-.hero-pat{margin-top:-8px} /* Telefonda hero sade: son yayın kartı yok (hemen altındaki Releases listesinde ilk sırada), açıklama kutulu (Atakan: kutusuz metin videodaki insanları maskeliyordu); hero ekranın altına, Safari çubuğunun arkasına uzanmaz (12 Aralık 2026, Atakan). Hero yüksekliği ekran genişliğine bağlı (127vw; önceki 72svh): Instagram gibi uygulama içi tarayıcılarda da Safari'deki boyda durur (13 Aralık 2026, Atakan). */ @media (max-width:700px){.hero .latest{display:none}.hero .lede{font-size:18px;line-height:1.4;padding:16px 18px;box-sizing:border-box;max-width:none}.hero .in{gap:28px;padding-bottom:40px;min-height:127vw;box-sizing:border-box}.hero h1{margin-top:auto}.hero-dim{background:rgba(0,0,0,.5)} /* TR başlık telefonda ekran genişliğine bağlı: uzun metin hero'yu 127vw'nin üstüne uzatıp alt kenarı IW Player düğmesinin hizasına getiriyordu; artık TR hero EN ile aynı boyda (14 Aralık 2026, Atakan). */ .hero h1[lang="tr"]{font-size:min(8.2vw,40px)}}
+.hero-pat{margin-top:-8px} /* Telefonda hero sade: son yayın kartı yok (hemen altındaki Releases listesinde ilk sırada), açıklama kutulu (Atakan: kutusuz metin videodaki insanları maskeliyordu); hero ekranın altına, Safari çubuğunun arkasına uzanmaz (12 Aralık 2026, Atakan). Hero yüksekliği ekran genişliğine bağlı (127vw; önceki 72svh): Instagram gibi uygulama içi tarayıcılarda da Safari'deki boyda durur (13 Aralık 2026, Atakan). */ @media (max-width:700px){.hero .latest{display:none}.hero .lede{font-size:18px;line-height:1.4;padding:16px 18px;box-sizing:border-box;max-width:none}.hero .in{gap:28px;padding-bottom:40px;min-height:127vw;box-sizing:border-box}.hero h1{margin-top:auto}.hero-dim{background:rgba(0,0,0,.5)}}
 /* Hero açıklaması ilk açılışta gizli (videodaki insanlar görünsün), biraz kaydırınca belirir; yeri korunur, sayfa zıplamaz. Telefonda 12 Aralık, masaüstünde de 14 Aralık 2026 (Atakan). */
 html.js:not(.lede-on) .hero .lede.rv{opacity:0;transform:translateY(24px)}
 html.js .hero .lede.rv{transition:opacity .45s ease,transform .45s ease}
@@ -1883,6 +1883,25 @@ renderFoot(); route(false);
   }
   function req(){ if(!q){q=true;requestAnimationFrame(fit)} }
   addEventListener('resize',req);
+  if('MutationObserver' in window) new MutationObserver(req).observe(document.getElementById('app')||document.body,{childList:true});
+  req();
+})();
+/* Telefonda hero'nun alt kenarı IW Player düğmesinin hizasına denk gelirse (uzun TR başlıkta oluyordu) hero'nun alt boşluğu kısılır, kenar düğmenin üstünde kalır; başlık boyu ve video oranı değişmez (14 Aralık 2026, Atakan). */
+(function(){
+  var mq=window.matchMedia&&matchMedia('(max-width:700px)'), q=false, GAP=12, PB=40, MINPB=8;
+  function fit(){ q=false;
+    var h=document.querySelector('.hero'), b=document.getElementById('iwpLaunch'); if(!h||!b) return;
+    var inn=h.querySelector('.in'); if(!inn) return;
+    if(!mq||!mq.matches){ inn.style.paddingBottom=''; return }
+    if(window.scrollY>24) return;
+    inn.style.paddingBottom='';
+    var hb=h.getBoundingClientRect().bottom+window.scrollY, br=b.getBoundingClientRect();
+    if(!br.height) return;
+    if(hb>br.top-GAP && hb<br.bottom+GAP){ var need=hb-(br.top-GAP); inn.style.paddingBottom=Math.max(MINPB,PB-need)+'px' }
+  }
+  function req(){ if(!q){q=true;requestAnimationFrame(fit)} }
+  addEventListener('resize',req); addEventListener('load',req);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(req);
   if('MutationObserver' in window) new MutationObserver(req).observe(document.getElementById('app')||document.body,{childList:true});
   req();
 })();
