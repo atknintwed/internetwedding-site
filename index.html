@@ -184,9 +184,9 @@ textarea.tx{min-height:150px;resize:vertical;font:inherit;line-height:1.45;paddi
 .pfill{flex:1 1 auto;min-height:0;display:flex;contain:layout paint}
 .pfill .ipat{height:100%;width:100%}
 .hero-pat{margin-top:-8px} /* Telefonda hero sade: son yayın kartı yok (hemen altındaki Releases listesinde ilk sırada), açıklama kutulu (Atakan: kutusuz metin videodaki insanları maskeliyordu); hero ekranın altına, Safari çubuğunun arkasına uzanmaz (12 Aralık 2026, Atakan). Hero yüksekliği ekran genişliğine bağlı (127vw; önceki 72svh): Instagram gibi uygulama içi tarayıcılarda da Safari'deki boyda durur (13 Aralık 2026, Atakan). */ @media (max-width:700px){.hero .latest{display:none}.hero .lede{font-size:18px;line-height:1.4;padding:16px 18px;box-sizing:border-box;max-width:none}.hero .in{gap:28px;padding-bottom:40px;min-height:127vw;box-sizing:border-box}.hero h1{margin-top:auto}.hero-dim{background:rgba(0,0,0,.5)}}
-/* Hero açıklaması ilk açılışta gizli (videodaki insanlar görünsün), biraz kaydırınca belirir; yeri korunur, sayfa zıplamaz. Telefonda 12 Aralık, masaüstünde de 14 Aralık 2026 (Atakan). */
-html.js:not(.lede-on) .hero .lede.rv{opacity:0;transform:translateY(24px)}
-html.js .hero .lede.rv{transition:opacity .45s ease,transform .45s ease}
+/* Hero açıklaması ilk açılışta gizli (videodaki insanlar görünsün), biraz kaydırınca belirir; yeri korunur, sayfa zıplamaz. Telefonda 12 Aralık, masaüstünde de 14 Aralık 2026 (Atakan). Masaüstünde son yayın kartı da aynı biçimde (14 Aralık 2026, Atakan). */
+html.js:not(.lede-on) .hero .lede.rv,html.js:not(.lede-on) .hero .latest.rv{opacity:0;transform:translateY(24px);pointer-events:none}
+html.js .hero .lede.rv,html.js .hero .latest.rv{transition:opacity .45s ease,transform .45s ease}
 @media (max-width:700px){.ipat.wide{height:110px}.ipat.wide.cmp{height:auto}}
 
 /* roster */
