@@ -494,7 +494,7 @@ html.js .hero .lede.rv,html.js .hero .latest.rv{transition:opacity .45s ease,tra
 /* Hero: bulanık ön görsel ayrı bir katman olarak videonun üstünde durur, video ya da kapak yüklenince yavaşça söner (12 Aralık 2026, Atakan) */ .hero-blur{position:absolute;inset:0;z-index:0;background:#1A1A1A url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALAAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACAwMDgwOEBAQEBAQExITFBQUExMTExQUFBUVFRkZGRUVFRQUFRUYGBkZGxwbGhoZGhwcHh4eJCQiIioqKzMzPv/EAGoAAAIDAQEAAAAAAAAAAAAAAAUHBAYCAwEBAAMBAQAAAAAAAAAAAAAAAAIEAwABEAACAgECBQUBAAAAAAAAAAABAgADEQQFEzEhQXEUElIigRURAQEAAwEAAAAAAAAAAAAAAAEAAiERMf/AABEIABYAKAMBIgACEgADEgD/2gAMAwEAAhEDEQA/AMoMd5OTzKPQuoPK0H9h9KtUoDF1x5iuTVXGxjT3WVDjvJXFxB9NVjAHpCQ0rtEncTM6IcaObFmeInxhVdquYTX8e6DxqcWPVtSBVmTkTOl2ovZQOIcTjPLOQjXC6UWz7S6dz1NOPuSFly27f7AuHUt1i1hnQyOeAlXLyPF3cPZ9aHdTcMe0iG/WNF/tUtsQ6ln2Z4MRf//Z) center/cover no-repeat;pointer-events:none;transition:opacity 1.8s cubic-bezier(.4,0,.2,1)} .hero-blur.gone{opacity:0} @media (prefers-reduced-motion: reduce){.hero-blur{transition:none}}
 /* Karışık çal düğmesi için yer: yan düğmeler 36px (12 Aralık 2026) */ .iwp-b{width:36px} .iwp-b.main{width:52px}
 
-/* Açılış ekranı: bütün siteyi kapatır; ortada logo, altında IW Player ekranı dilinde yükleme göstergesi. Bilerek yavaş dolar (ilk açılışta en az 2,4 sn, aynı oturumda tekrar 0,9 sn), site arkada hazırlanır; en geç 8 sn. JS yoksa hiç görünmez (15 Aralık 2026, Atakan). */
+/* Açılış ekranı: bütün siteyi kapatır; ortada logo, altında IW Player ekranı dilinde yükleme göstergesi. Bilerek yavaş ve eşit adımlarla dolar (ilk açılışta en az 4 sn, aynı oturumda tekrar 1,5 sn), site arkada hazırlanır; en geç 12 sn. JS yoksa hiç görünmez (15 Aralık 2026, Atakan). */
 .ldr{display:none}
 html.ldr-on{overflow:hidden}
 html.ldr-on .ldr{display:flex}
@@ -538,6 +538,7 @@ html.ldr-on .ldr{display:flex}
   </g>
 </svg></span><div class="ldr-lcd"><div class="ldr-top"><b id="ldrW">LOADING</b><span id="ldrP">000%</span></div><div class="ldr-cells" id="ldrC"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
 <script>
+/* Açılış ekranı + hero videosunun önceden indirilmesi (15 Aralık 2026, Atakan). Video (1,3 MB) açılış ekranı sürerken baştan sona indirilir, gösterge gerçek indirme yüzdesini gösterir; ekran video tamamen inip oynatılabilir olunca kalkar, bulanıklık ondan sonra söner. İndirme olmazsa video normal adresinden yüklenir. */
 (function(){
   var d=document.documentElement, el=document.getElementById('ldr'); if(!el) return;
   var W=document.getElementById('ldrW'), P=document.getElementById('ldrP'), C=document.getElementById('ldrC').children;
@@ -545,20 +546,40 @@ html.ldr-on .ldr{display:flex}
   try{ document.fonts&&document.fonts.load('22px "VT323"','YÜKLENİYOR 0%') }catch(e){}
   var seen=false; try{ seen=sessionStorage.getItem('iw-ldr')==='1'; sessionStorage.setItem('iw-ldr','1') }catch(e){}
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var MIN=rm?400:(seen?900:2400), MAX=8000, t0=Date.now(), real=.08, disp=0, fin=false, shown=-1;
-  function up(x){ if(x>real) real=x }
-  function vid(){ var v=document.querySelector('.hero-bg'); if(!v) return false;
-    if(v.readyState>=3||!v.autoplay) { up(1); return true }
-    v.addEventListener('canplay',function(){up(1)},{once:true}); v.addEventListener('playing',function(){up(1)},{once:true}); v.addEventListener('error',function(){up(1)},{once:true}); return true }
-  document.addEventListener('DOMContentLoaded',function(){ up(.35); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){up(.55)}); setTimeout(function(){ if(!vid()) up(.7) },0) });
-  addEventListener('load',function(){ up(.8); if(!document.querySelector('.hero-bg')) up(1); else vid() });
-  function draw(){ var p=Math.round(disp*100); if(p===shown) return; shown=p; P.textContent=('00'+p).slice(-3)+'%'; var n=Math.round(disp*20); for(var i=0;i<20;i++) C[i].className=i<n?'on':'' }
-  function done(){ if(fin) return; fin=true; disp=1; draw(); setTimeout(function(){ el.classList.add('out'); d.classList.remove('ldr-on'); setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el) },rm?0:750) },rm?0:280) }
-  function tick(){ if(fin) return; var t=Date.now()-t0; if(t>=MAX) up(1);
-    var cap=Math.min(1,t/MIN), tgt=Math.min(real,cap); disp+=(tgt-disp)*(rm?1:.07); if(tgt-disp<.004) disp=tgt; draw();
-    if(real>=1&&disp>=.999) return done(); (window.requestAnimationFrame||setTimeout)(tick,16) }
-  tick();
-  setTimeout(function(){ up(1) },MAX); setTimeout(done,MAX+2500);
+  var MIN=rm?400:(seen?1500:4000), MAX=12000, t0=Date.now(), lt=Date.now(), disp=0, fin=false, shown=-1, dom=false, fnt=false, ld=false, vf=0, vdone=false;
+  var VURL='https://internetweddingmusic.com/media/hero-kokular.mp4';
+  function applyV(){ if(!window.IWHV) return; [].forEach.call(document.querySelectorAll('video.hero-bg[data-wait]'),function(v){ v.removeAttribute('data-wait'); v.src=window.IWHV; try{v.load()}catch(e){} if(v.autoplay){ try{ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}) }catch(e){} } }) }
+  window.IWHVA=applyV;
+  function vEnd(u){ if(vdone) return; vdone=true; vf=1; window.IWHV=u; window.IWHVP=false; applyV() }
+  if(!rm&&window.fetch&&window.URL&&URL.createObjectURL&&window.Blob){
+    window.IWHVP=true; var ac=window.AbortController?new AbortController():null;
+    fetch(VURL,ac?{signal:ac.signal}:{}).then(function(r){ if(!r.ok) throw 0; var len=+r.headers.get('content-length')||1288276;
+      if(!r.body||!r.body.getReader) return r.blob();
+      var rd=r.body.getReader(), ch=[], got=0;
+      function pump(){ return rd.read().then(function(x){ if(x.done) return new Blob(ch,{type:'video/mp4'}); ch.push(x.value); got+=x.value.length; vf=Math.min(.99,got/len); return pump() }) }
+      return pump() })
+    .then(function(b){ vEnd(URL.createObjectURL(b)) })
+    .catch(function(){ vEnd(VURL) });
+    setTimeout(function(){ if(!vdone){ try{ac&&ac.abort()}catch(e){} vEnd(VURL) } },MAX-1500);
+  } else { vdone=true; vf=1 }
+  document.addEventListener('DOMContentLoaded',function(){ dom=true; if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){fnt=true}); else fnt=true });
+  addEventListener('load',function(){ ld=true });
+  function real(){ if(Date.now()-t0>=MAX) return 1;
+    var v=document.querySelector('.hero-bg');
+    if(ld&&!v) return 1;
+    var r=.06+(dom?.12:0)+(fnt?.07:0)+(ld?.05:0)+.65*vf;
+    if(v&&vdone&&(v.readyState>=3||v.error||!v.autoplay)&&ld) return 1;
+    return Math.min(.97,r) }
+  /* gösterge sabit hızla, eşit adımlarla dolar (20 kare, her kare %5); arkadaki yükleme gerideyse bekler, hızlanmaz (15 Aralık 2026, Atakan) */
+  function draw(){ var n=Math.floor(disp*20+1e-6); if(n===shown) return; shown=n; P.textContent=('00'+n*5).slice(-3)+'%'; for(var i=0;i<20;i++) C[i].className=i<n?'on':'' }
+  function done(){ if(fin) return; fin=true; disp=1; draw(); setTimeout(function(){ el.classList.add('out'); d.classList.remove('ldr-on'); window.IWLDR=true;
+      [].forEach.call(document.querySelectorAll('video.hero-bg'),function(v){ if(v.paused&&v.autoplay){ try{ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}) }catch(e){} } });
+      try{ document.dispatchEvent(new Event('iw-ldr-done')) }catch(e){}
+      setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el) },rm?0:750) },rm?0:280) }
+  function tick(){ if(fin) return; var now=Date.now(), dt=Math.min(now-lt,60), R=real(); lt=now;
+    disp=Math.min(R,1,disp+dt/MIN); draw();
+    if(R>=1&&disp>=1) return done(); (window.requestAnimationFrame||setTimeout)(tick,16) }
+  tick(); setTimeout(done,MAX+2500);
 })();
 </script>
 <a class="sr" href="#app">Skip to content</a>
@@ -1234,7 +1255,7 @@ function home(){
   var tick=x.ticker.map(function(p){return '<span lang="'+p[0]+'">'+esc(p[1])+'</span><span aria-hidden="true">/</span>'}).join('');
   var row='<span>'+tick+'</span>';
   return ''
-  +'<section class="hero"><video class="hero-bg" src="https://internetweddingmusic.com/media/hero-kokular.mp4" poster="https://internetweddingmusic.com/media/hero-kokular.jpg" muted loop playsinline'+(IWM.reduce?'':' autoplay')+' preload="auto" aria-hidden="true" tabindex="-1"></video><div class="hero-blur" aria-hidden="true"></div><div class="hero-dim" aria-hidden="true"></div><div class="in">'
+  +'<section class="hero"><video class="hero-bg" '+(window.IWHV?'src="'+window.IWHV+'"':(window.IWHVP?'data-wait="1"':'src="https://internetweddingmusic.com/media/hero-kokular.mp4"'))+' poster="https://internetweddingmusic.com/media/hero-kokular.jpg" muted loop playsinline'+(IWM.reduce?'':' autoplay')+' preload="auto" aria-hidden="true" tabindex="-1"></video><div class="hero-blur" aria-hidden="true"></div><div class="hero-dim" aria-hidden="true"></div><div class="in">'
   +'<div class="lbl meta"><span>'+x.meta[0]+'</span><span>'+x.meta[1]+'</span></div>'
   +'<h1 class="hd rv" lang="'+lang+'">'+heroH1()+'</h1>'
   +'<div class="two"><p class="lede rv rv-d1">'+x.lede+'</p>'
@@ -1982,7 +2003,10 @@ renderFoot(); route(false);
 (function(){
   function arm(){ document.querySelectorAll('.hero-bg:not([data-f])').forEach(function(v){
     v.setAttribute('data-f','1'); var b=v.parentNode.querySelector('.hero-blur'), f=false;
-    var go=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('gone')})})};
+    var go0=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('gone')})})};
+    /* açılış ekranı sürüyorsa bulanıklık ekran kalkınca söner: video bulanık başlar, yavaşça netleşir (15 Aralık 2026, Atakan) */
+    var go=function(){ if(document.documentElement.classList.contains('ldr-on')) document.addEventListener('iw-ldr-done',function(){setTimeout(go0,250)},{once:true}); else go0() };
+    if(v.hasAttribute('data-wait')&&window.IWHVA) window.IWHVA();
     var done=function(){ if(f||!b) return; f=true; if(v.requestVideoFrameCallback&&!v.paused){var t=setTimeout(go,600);v.requestVideoFrameCallback(function(){clearTimeout(t);go()})} else go() };
     /* bulanıklık ancak video gerçekten oynarken söner; video oynamıyorsa (hareket azaltma) kapak görseli yüklenince */
     if(!v.paused&&v.readyState>=3) return done();
