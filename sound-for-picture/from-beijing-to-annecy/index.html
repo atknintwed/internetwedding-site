@@ -489,7 +489,7 @@ html.js .hero .lede.rv,html.js .hero .latest.rv{transition:opacity .45s ease,tra
   .mmenu.open{opacity:1;transition:opacity .3s ease,visibility 0s}
   .iwp-mq span{animation:none;padding-left:0}
 }
-/* Hero: bulanık ön görsel ayrı bir katman olarak videonun üstünde durur, video ya da kapak yüklenince yavaşça söner (12 Aralık 2026, Atakan) */ .hero-blur{position:absolute;inset:0;z-index:0;background:#1A1A1A url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALAAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACAwMDgwOEBAQEBAQExITFBQUExMTExQUFBUVFRkZGRUVFRQUFRUYGBkZGxwbGhoZGhwcHh4eJCQiIioqKzMzPv/EAGoAAAIDAQEAAAAAAAAAAAAAAAUHBAYCAwEBAAMBAQAAAAAAAAAAAAAAAAIEAwABEAACAgECBQUBAAAAAAAAAAABAgADEQQFEzEhQXEUElIigRURAQEAAwEAAAAAAAAAAAAAAAEAAiERMf/AABEIABYAKAMBIgACEgADEgD/2gAMAwEAAhEDEQA/AMoMd5OTzKPQuoPK0H9h9KtUoDF1x5iuTVXGxjT3WVDjvJXFxB9NVjAHpCQ0rtEncTM6IcaObFmeInxhVdquYTX8e6DxqcWPVtSBVmTkTOl2ovZQOIcTjPLOQjXC6UWz7S6dz1NOPuSFly27f7AuHUt1i1hnQyOeAlXLyPF3cPZ9aHdTcMe0iG/WNF/tUtsQ6ln2Z4MRf//Z) center/cover no-repeat;pointer-events:none;transition:opacity 1.8s cubic-bezier(.4,0,.2,1)} .hero-blur.gone{opacity:0} @media (prefers-reduced-motion: reduce){.hero-blur{transition:none}}
+/* Hero: bulanık ön görsel ayrı bir katman olarak videonun üstünde durur, video ya da kapak yüklenince yavaşça söner (12 Aralık 2026, Atakan) */ .hero-blur{position:absolute;inset:0;z-index:0;background:#1A1A1A url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALAAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACAwMDgwOEBAQEBAQExITFBQUExMTExQUFBUVFRkZGRUVFRQUFRUYGBkZGxwbGhoZGhwcHh4eJCQiIioqKzMzPv/EAGoAAAIDAQEAAAAAAAAAAAAAAAUHBAYCAwEBAAMBAQAAAAAAAAAAAAAAAAIEAwABEAACAgECBQUBAAAAAAAAAAABAgADEQQFEzEhQXEUElIigRURAQEAAwEAAAAAAAAAAAAAAAEAAiERMf/AABEIABYAKAMBIgACEgADEgD/2gAMAwEAAhEDEQA/AMoMd5OTzKPQuoPK0H9h9KtUoDF1x5iuTVXGxjT3WVDjvJXFxB9NVjAHpCQ0rtEncTM6IcaObFmeInxhVdquYTX8e6DxqcWPVtSBVmTkTOl2ovZQOIcTjPLOQjXC6UWz7S6dz1NOPuSFly27f7AuHUt1i1hnQyOeAlXLyPF3cPZ9aHdTcMe0iG/WNF/tUtsQ6ln2Z4MRf//Z) center/cover no-repeat;pointer-events:none;transition:opacity 1.8s cubic-bezier(.4,0,.2,1)} .hero-blur.gone{opacity:0} /* Hero video yükleme çubuğu: IW Player ekranı gibi lime ve VT323; hero'nun alt kenarında (14 Aralık 2026, Atakan) */ .hero-load{position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;transition:opacity .5s ease} .hero-load i{display:block;height:4px;background:var(--lime);transform-origin:left center;transform:scaleX(var(--p,0));transition:transform .45s cubic-bezier(.2,.7,.2,1)} .hero-load span{position:absolute;right:clamp(16px,5.5vw,80px);bottom:12px;font-family:"VT323",ui-monospace,Menlo,monospace;font-size:20px;line-height:1;letter-spacing:.04em;color:var(--lime);white-space:nowrap} .hero-load span::after{content:"▮";margin-left:2px;animation:iwblink 1s steps(1) infinite} @keyframes iwblink{50%{opacity:0}} .hero-load.done{opacity:0} @media (prefers-reduced-motion: reduce){.hero-load span::after{animation:none}} @media (prefers-reduced-motion: reduce){.hero-blur{transition:none}}
 /* Karışık çal düğmesi için yer: yan düğmeler 36px (12 Aralık 2026) */ .iwp-b{width:36px} .iwp-b.main{width:52px}
 </style>
 <style>/* VT323 (OFL) siteye gömülü; Google Fonts bağlantısı yok (denetim md. 6, 11 Aralık 2026) */@font-face{font-family:"VT323";font-style:normal;font-weight:400;font-display:swap;src:url(https://internetweddingmusic.com/fonts/vt323-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:"VT323";font-style:normal;font-weight:400;font-display:swap;src:url(https://internetweddingmusic.com/fonts/vt323-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
@@ -1921,8 +1921,24 @@ renderFoot(); route(false);
     /* bulanıklık ancak video gerçekten oynarken söner; video oynamıyorsa (hareket azaltma) kapak görseli yüklenince */
     if(!v.paused&&v.readyState>=3) return done();
     v.addEventListener('playing',done,{once:true});
-    if(!v.autoplay){var p=v.getAttribute('poster'); if(p){var im=new Image(); im.onload=done; im.src=p}}
-    setTimeout(done,8000);
+    if(!v.autoplay){var p=v.getAttribute('poster'); if(p){var im=new Image(); im.onload=done; im.src=p}; setTimeout(done,8000); return}
+    /* Yükleme çubuğu (IW Player ekran dili): video yüklendikçe dolar, oynayınca tamamlanıp söner. Video takılırsa yeniden oynatılır; tarayıcı otomatik oynatmayı engellerse ya da 20 sn'de başlamazsa kapak görseli kalır (14 Aralık 2026, Atakan). */
+    var hero=v.parentNode, lb=document.createElement('div'); lb.className='hero-load'; lb.setAttribute('aria-hidden','true');
+    var word=(typeof lang!=='undefined'&&lang==='tr')?'YÜKLENİYOR':'LOADING';
+    lb.innerHTML='<i></i><span></span>'; hero.appendChild(lb); var sp=lb.querySelector('span'), shown=0;
+    function setP(x){ shown=Math.max(shown,x); lb.style.setProperty('--p',shown); sp.textContent=word+' '+Math.round(shown*100)+'%' }
+    function prog(){ if(f) return; var d=v.duration, T=(isFinite(d)&&d>0)?Math.min(d,5):5, e=0;
+      try{ for(var i=0;i<v.buffered.length;i++){ if(v.buffered.start(i)<=v.currentTime+.25) e=Math.max(e,v.buffered.end(i)) } }catch(_){}
+      setP(Math.min(.95,Math.max(.03,e/T))) }
+    function end(){ setP(1); setTimeout(function(){ lb.classList.add('done'); setTimeout(function(){ if(lb.parentNode) lb.parentNode.removeChild(lb) },700) },350) }
+    function giveUp(){ if(f) return; f=true; end(); go() }
+    function tryPlay(){ if(f||!v.paused) return; try{ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(err){ if(err&&err.name==='NotAllowedError') giveUp() }) }catch(_){} }
+    v.addEventListener('playing',end,{once:true});
+    ['progress','loadedmetadata','loadeddata','canplay','timeupdate'].forEach(function(ev){ v.addEventListener(ev,prog) });
+    v.addEventListener('canplay',tryPlay); v.addEventListener('error',giveUp); if(v.error) setTimeout(giveUp,0); v.addEventListener('stalled',function(){ setTimeout(tryPlay,1500) });
+    var kick=function(){ tryPlay(); removeEventListener('pointerdown',kick); removeEventListener('touchstart',kick) };
+    addEventListener('pointerdown',kick,{passive:true}); addEventListener('touchstart',kick,{passive:true});
+    setP(.03); prog(); setTimeout(tryPlay,4000); setTimeout(tryPlay,9000); setTimeout(giveUp,20000);
   }) }
   arm(); var app=document.getElementById('app'); if(app&&window.MutationObserver) new MutationObserver(arm).observe(app,{childList:true,subtree:true});
 })();
