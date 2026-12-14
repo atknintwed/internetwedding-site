@@ -550,7 +550,7 @@ html.ldr-on .ldr{display:flex}
   try{ document.fonts&&document.fonts.load('22px "VT323"','YÜKLENİYOR 0%') }catch(e){}
   var seen=false; try{ seen=sessionStorage.getItem('iw-ldr')==='1'; sessionStorage.setItem('iw-ldr','1') }catch(e){}
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var MIN=rm?400:(seen?1500:4000), MAX=12000, t0=Date.now(), lt=Date.now(), disp=0, fin=false, shown=-1, dom=false, fnt=false, ld=false, vf=0, vdone=false;
+  var MIN=rm?400:(seen?1500:4000), MAX=15000, t0=Date.now(), lt=Date.now(), disp=0, fin=false, shown=-1, dom=false, fnt=false, ld=false, vf=0, vdone=false;
   var VURL='https://internetweddingmusic.com/media/hero-kokular.mp4';
   function applyV(){ if(!window.IWHV) return; [].forEach.call(document.querySelectorAll('video.hero-bg[data-wait]'),function(v){ v.removeAttribute('data-wait'); v.muted=true; v.defaultMuted=true; v.playsInline=true; v.src=window.IWHV; try{v.load()}catch(e){} if(v.autoplay){ try{ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}) }catch(e){} } }) }
   window.IWHVA=applyV;
@@ -564,7 +564,7 @@ html.ldr-on .ldr{display:flex}
       return pump() })
     .then(function(b){ vEnd(URL.createObjectURL(b)) })
     .catch(function(){ vEnd(VURL) });
-    setTimeout(function(){ if(!vdone){ try{ac&&ac.abort()}catch(e){} vEnd(VURL) } },MAX-1500);
+    /* yarıda kalan indirme bırakılmaz (Safari'de 10,5 sn'de kesilip baştan başlıyordu, 15 Aralık 2026); yavaş bağlantıda ekran 15 sn'de kalkar, bulanıklık video oynayana kadar kalır */
   } else { vdone=true; vf=1 }
   document.addEventListener('DOMContentLoaded',function(){ dom=true; if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){fnt=true}); else fnt=true });
   addEventListener('load',function(){ ld=true });
@@ -2025,13 +2025,13 @@ function vdbg(v){ var box=document.getElementById('vdbg'); if(!box){ box=documen
     if(!v.paused&&v.readyState>=3) return done();
     v.addEventListener('playing',done,{once:true});
     if(!v.autoplay){var p=v.getAttribute('poster'); if(p){var im=new Image(); im.onload=done; im.src=p}; setTimeout(done,8000); return}
-    /* Video takılırsa yeniden oynatılır (4 ve 9 sn'de, takılınca, ilk dokunuşta); bulanıklık yalnız video oynayınca kalkar. Tarayıcı otomatik oynatmayı engellerse, video hata verirse ya da 20 sn'de başlamazsa bulanıklık kalkar, kapak görseli kalır (14 Aralık 2026, Atakan). */
+    /* Video takılırsa yeniden oynatılır (4 ve 9 sn'de, takılınca, ilk dokunuşta); bulanıklık yalnız video oynayınca kalkar. Tarayıcı otomatik oynatmayı engellerse ya da video hata verirse bulanıklık kalkar, kapak görseli kalır; yalnız yavaş inen video için bulanıklık 60 sn'ye kadar bekler (14–15 Aralık 2026, Atakan). */
     function giveUp(){ if(f) return; f=true; go() }
     function tryPlay(){ if(f||!v.paused) return; try{ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(err){ v._perr=(err&&err.name)||'?'; if(err&&err.name==='NotAllowedError') giveUp() }) }catch(_){} }
     v.addEventListener('canplay',tryPlay); v.addEventListener('error',giveUp); if(v.error) setTimeout(giveUp,0); v.addEventListener('stalled',function(){ setTimeout(tryPlay,1500) });
     var kick=function(){ tryPlay(); removeEventListener('pointerdown',kick); removeEventListener('touchstart',kick) };
     addEventListener('pointerdown',kick,{passive:true}); addEventListener('touchstart',kick,{passive:true});
-    setTimeout(tryPlay,4000); setTimeout(tryPlay,9000); setTimeout(giveUp,20000);
+    setTimeout(tryPlay,4000); setTimeout(tryPlay,9000); setTimeout(giveUp,60000);
   }) }
   arm(); var app=document.getElementById('app'); if(app&&window.MutationObserver) new MutationObserver(arm).observe(app,{childList:true,subtree:true});
 })();
