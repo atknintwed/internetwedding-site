@@ -502,10 +502,10 @@ html.ldr-on{overflow:hidden}
 html.ldr-on .ldr{display:flex}
 .ldr{position:fixed;inset:0;z-index:200;background:var(--paper);color:var(--black);align-items:center;justify-content:center;transition:transform .7s cubic-bezier(.65,0,.3,1)}
 .ldr.out{transform:translateY(-100%)}
-.ldr-in{display:flex;flex-direction:column;align-items:center;gap:clamp(28px,5vh,44px);width:min(440px,78vw)}
+.ldr-in{display:flex;flex-direction:column;align-items:stretch;gap:clamp(14px,calc(min(440px,78vw) * .055),24px);width:min(440px,78vw)} /* yakınlık: logo SVG'sinin iç boşlukları kırpılır; görünen boşluk harf yüksekliğinin ~yarısı, gösterge harflerin kenarlarına hizalı; ikisi tek grup (15 Aralık 2026, Atakan) */
 .ldr-logo{display:block;width:100%}
-.ldr-logo svg{display:block;width:100%;height:auto;fill:var(--black)}
-.ldr-lcd{width:min(300px,100%);background:var(--lime);color:var(--black);border:2px solid var(--black);padding:10px 12px 12px;font-family:"VT323",ui-monospace,Menlo,monospace;box-sizing:border-box}
+.ldr-logo svg{display:block;width:100%;height:auto;fill:var(--black);margin:-4.07% 0 -3.7%}
+.ldr-lcd{width:auto;margin:0 4.3%;background:var(--lime);color:var(--black);border:2px solid var(--black);padding:10px 12px 12px;font-family:"VT323",ui-monospace,Menlo,monospace;box-sizing:border-box}
 .ldr-top{display:flex;justify-content:space-between;align-items:baseline;font-size:22px;line-height:1;letter-spacing:.04em}
 .ldr-top b{font-weight:400}
 .ldr-top b::after{content:"▮";margin-left:2px;animation:ldrblink 1s steps(1) infinite}
