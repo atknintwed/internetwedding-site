@@ -1886,18 +1886,22 @@ renderFoot(); route(false);
   if('MutationObserver' in window) new MutationObserver(req).observe(document.getElementById('app')||document.body,{childList:true});
   req();
 })();
-/* Telefonda hero'nun alt kenarı IW Player düğmesinin hizasına denk gelirse (uzun TR başlıkta oluyordu) hero'nun alt boşluğu kısılır, kenar düğmenin üstünde kalır; başlık boyu ve video oranı değişmez (14 Aralık 2026, Atakan). */
+/* Telefonda hero'nun alt kenarı IW Player düğmesinin hizasına denk gelirse (uzun TR başlıkta oluyordu) hero kısalır, kenar düğmenin üstünde kalır; kısma başlık-açıklama boşluğuyla açıklama-alt kenar boşluğuna eşit bölünür, ikisi dengede kalır; başlık boyu ve video oranı değişmez (14 Aralık 2026, Atakan). */
 (function(){
   var mq=window.matchMedia&&matchMedia('(max-width:700px)'), q=false, GAP=12, PB=40, MINPB=8;
   function fit(){ q=false;
     var h=document.querySelector('.hero'), b=document.getElementById('iwpLaunch'); if(!h||!b) return;
-    var inn=h.querySelector('.in'); if(!inn) return;
-    if(!mq||!mq.matches){ inn.style.paddingBottom=''; return }
+    var inn=h.querySelector('.in'), two=h.querySelector('.two'); if(!inn) return;
+    function clr(){ inn.style.paddingBottom=''; if(two) two.style.marginTop='' }
+    if(!mq||!mq.matches){ clr(); return }
     if(window.scrollY>24) return;
-    inn.style.paddingBottom='';
+    clr();
     var hb=h.getBoundingClientRect().bottom+window.scrollY, br=b.getBoundingClientRect();
     if(!br.height) return;
-    if(hb>br.top-GAP && hb<br.bottom+GAP){ var need=hb-(br.top-GAP); inn.style.paddingBottom=Math.max(MINPB,PB-need)+'px' }
+    if(hb>br.top-GAP && hb<br.bottom+GAP){ var need=hb-(br.top-GAP), up=0, dn=need;
+      if(two){ var h1=h.querySelector('h1'), rg=document.createRange(); rg.selectNodeContents(h1); var tb=0; [].forEach.call(rg.getClientRects(),function(r){tb=Math.max(tb,r.bottom)}); var c=h1.getBoundingClientRect().bottom-tb; /* başlık açılış animasyonunda kaydırılmış olabilir: konumlar offset ile, transform'suz */
+        var topV=two.offsetTop-(h1.offsetTop+h1.offsetHeight)+c, botV=inn.offsetHeight-(two.offsetTop+two.offsetHeight), eq=(topV+botV-need)/2; up=Math.max(0,Math.min(topV-eq,24)); dn=need-up }
+      dn=Math.min(dn,PB-MINPB); inn.style.paddingBottom=(PB-dn)+'px'; if(two&&up) two.style.marginTop=(-up)+'px' }
   }
   function req(){ if(!q){q=true;requestAnimationFrame(fit)} }
   addEventListener('resize',req); addEventListener('load',req);
