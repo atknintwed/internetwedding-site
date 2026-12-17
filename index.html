@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wTFl9JROslWNEOWaKQB3F4XdXThGkoXzCsRpC7uzzfg=' 'sha256-AEcTLglqK1UeFW2Kvrokv139wdX2PvOc2/QB1EEiR3w=' 'sha256-s6AM/ZSyF//o0eUudyFL/KZUTXmkD68/QZI7dwMj9qg=' 'sha256-sfyTdZmfXLAjz5UdYZIi9onpXOOMu1w7UxXn86BjeM0='; style-src 'unsafe-inline'; img-src 'self' https://internetweddingmusic.com data: blob:; media-src 'self' https://internetweddingmusic.com blob:; font-src 'self' https://internetweddingmusic.com data:; connect-src 'self' https://internetweddingmusic.com https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wTFl9JROslWNEOWaKQB3F4XdXThGkoXzCsRpC7uzzfg=' 'sha256-AEcTLglqK1UeFW2Kvrokv139wdX2PvOc2/QB1EEiR3w=' 'sha256-s6AM/ZSyF//o0eUudyFL/KZUTXmkD68/QZI7dwMj9qg=' 'sha256-Dckfa90gFIBWW8I4fn8GwQSelcesY5vNk63QeO22+5I='; style-src 'unsafe-inline'; img-src 'self' https://internetweddingmusic.com data: blob:; media-src 'self' https://internetweddingmusic.com blob:; font-src 'self' https://internetweddingmusic.com data:; connect-src 'self' https://internetweddingmusic.com https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(self!==top)document.documentElement.style.setProperty('display','none','important')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -100,7 +100,7 @@ img,svg{max-width:100%}
 .two>*{min-width:0}
 .lede{margin:0;font-size:clamp(19px,1.8vw,24px);line-height:1.35;max-width:36ch}
 .hero .lede{background:var(--black);color:var(--white);padding:18px 22px;box-sizing:content-box}
-/* Hero sade: açıklama kutusu ve son yayın kartı gösterilmez; masaüstünde yerleri boş kalır, videodaki insanlara yer kalsın diye kompozisyon aynı. Telefonda kutular tamamen kalkar, hero 112vw, başlık üstte; videodaki dört kişi kırpılmaz (17 Aralık 2026, Atakan). */ .hero .two{visibility:hidden}
+/* Hero sade: açıklama kutusu ve son yayın kartı gösterilmez; masaüstünde hero pencere yüksekliğine oturur (üst çubuk hariç), başlık ekran yüksekliğine göre küçülür ve hep 4 satır kalır; alçak pencerede (Safari) videodaki insanların gövdesi kırpılmaz. Telefonda kutular tamamen kalkar, hero 112vw, başlık üstte; videodaki dört kişi kırpılmaz (17 Aralık 2026, Atakan). */ .hero .two{display:none} @media (min-width:701px){.hero>.in{min-height:calc(100svh - var(--toph,74px));box-sizing:border-box}.hero h1{font-size:clamp(40px,min(10.4vw,15svh),156px);max-width:7em}.hero h1[lang="tr"]{font-size:clamp(32px,min(6.4vw,10svh),96px);max-width:none}}
 .latest{display:flex;gap:16px;align-items:center;text-decoration:none;background:var(--black);color:var(--white);padding:14px 22px 14px 14px;flex:none}
 .latest:hover{background:#000}
 .sq{width:72px;height:72px;flex:none;background-color:var(--lime);display:flex;padding:7px;box-sizing:border-box}
@@ -2008,6 +2008,8 @@ renderFoot(); route(false);
   function req(){ if(!q){q=true;requestAnimationFrame(upd)} }
   addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); upd();
 })();
+/* Hero yüksekliği için üst çubuğun gerçek boyu (dar pencerede iki satıra iner) */
+(function(){ function th(){ var b=document.querySelector('.top'); if(b) document.documentElement.style.setProperty('--toph',b.offsetHeight+'px') } addEventListener('resize',th); addEventListener('load',th); th(); })();
 /* Video teşhis kutusu: yalnız adreste ?vdbg varsa görünür (15 Aralık 2026) */
 function vdbg(v){ var box=document.getElementById('vdbg'); if(!box){ box=document.createElement('pre'); box.id='vdbg'; box.style.cssText='position:fixed;left:8px;bottom:8px;z-index:300;margin:0;max-width:calc(100vw - 16px);background:#1A1A1A;color:#E9FF8A;font:12px/1.35 ui-monospace,Menlo,monospace;padding:8px 10px;white-space:pre-wrap;pointer-events:none'; document.body.appendChild(box) }
   var ev=[], t0=Date.now(); ['loadstart','loadedmetadata','loadeddata','canplay','canplaythrough','play','playing','pause','waiting','stalled','suspend','error','ended'].forEach(function(n){ v.addEventListener(n,function(){ ev.push(((Date.now()-t0)/1000).toFixed(1)+' '+n); if(ev.length>14) ev.shift() }) });
