@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wTFl9JROslWNEOWaKQB3F4XdXThGkoXzCsRpC7uzzfg=' 'sha256-AEcTLglqK1UeFW2Kvrokv139wdX2PvOc2/QB1EEiR3w=' 'sha256-s6AM/ZSyF//o0eUudyFL/KZUTXmkD68/QZI7dwMj9qg=' 'sha256-Dckfa90gFIBWW8I4fn8GwQSelcesY5vNk63QeO22+5I='; style-src 'unsafe-inline'; img-src 'self' https://internetweddingmusic.com data: blob:; media-src 'self' https://internetweddingmusic.com blob:; font-src 'self' https://internetweddingmusic.com data:; connect-src 'self' https://internetweddingmusic.com https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wTFl9JROslWNEOWaKQB3F4XdXThGkoXzCsRpC7uzzfg=' 'sha256-AEcTLglqK1UeFW2Kvrokv139wdX2PvOc2/QB1EEiR3w=' 'sha256-s6AM/ZSyF//o0eUudyFL/KZUTXmkD68/QZI7dwMj9qg=' 'sha256-NnmVFX4aNlZR9ZOYdBnJWgR7K494lOdyfKrlGDCrYxs='; style-src 'unsafe-inline'; img-src 'self' https://internetweddingmusic.com data: blob:; media-src 'self' https://internetweddingmusic.com blob:; font-src 'self' https://internetweddingmusic.com data:; connect-src 'self' https://internetweddingmusic.com https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(self!==top)document.documentElement.style.setProperty('display','none','important')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -276,7 +276,8 @@ html.js .hero .lede.rv,html.js .hero .latest.rv{transition:opacity .45s ease,tra
 .req{font-family:"IW Rounded",Arial,sans-serif;font-size:11px;letter-spacing:.05em;color:var(--mute);margin-left:8px;text-transform:uppercase}
 .tx{font:inherit;font-size:16px;background:var(--white);border:2px solid var(--black);border-radius:0;padding:12px 14px;min-height:48px;width:100%;color:var(--black)}
 .tx[aria-invalid="true"]{border-color:var(--red)}
-.err{font-size:14px;color:var(--red);font-weight:500}
+.err{font-size:14px;color:var(--black);font-weight:500}
+.err:not(:empty){border-left:6px solid var(--red);padding-left:8px}
 .ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer}
 .ck input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--black)}
 .drop{background:var(--blue);border:2px dashed var(--black);display:flex;gap:16px;align-items:center;padding:20px;cursor:pointer;position:relative}
@@ -1405,7 +1406,7 @@ function jobForm(j){
    +'</div></div>'
    +'<div class="block rv"><div><h3 class="bh">'+x.send+'</h3><p class="mute" style="margin:6px 0 0;font-size:14px">'+x.privacy+'</p></div><div style="display:flex;flex-direction:column;gap:14px;min-width:0">'
    +'<p class="mute" style="margin:0;font-size:14px">'+t().privForm+' <a href="/privacy/">'+t().priv+'</a>'+t().privEnd+'</p><div style="display:flex;gap:12px;flex-wrap:wrap"><button type="submit" class="btn dark">'+x.submit+'</button></div>'
-   +'<div class="done" id="j-ok" role="status" tabindex="-1" hidden>'+x.ok+'</div><div class="done" id="j-err" role="alert" hidden style="background:var(--red);color:var(--white)"></div></div></div><div class="end"></div></form>';
+   +'<div class="done" id="j-ok" role="status" tabindex="-1" hidden>'+x.ok+'</div><div class="done" id="j-err" role="alert" hidden style="background:var(--black);color:var(--white);border-color:var(--red)"></div></div></div><div class="end"></div></form>';
 }
 
 function bindJobForm(){
@@ -1625,7 +1626,7 @@ function apply(){
   +'<div class="block rv"><div><h2 class="bh">'+x.opt+'</h2></div><div><label class="ck" for="f-nl"><input type="checkbox" id="f-nl"><span>'+x.nl+'</span></label></div></div>'
   +'<div class="block rv"><div><h2 class="bh">'+x.send+'</h2><p class="mute" style="margin:6px 0 0;font-size:14px">'+x.sendText+'</p></div><div style="display:flex;flex-direction:column;gap:14px;min-width:0">'
   +'<p class="mute" style="margin:0;font-size:14px">'+t().privForm+' <a href="/privacy/">'+t().priv+'</a>'+t().privEnd+'</p><div style="display:flex;gap:12px;flex-wrap:wrap"><button type="submit" class="btn dark">'+x.submit+'</button><a class="btn" href="/" data-h="home">'+x.cancel+'</a></div>'
-  +'<div class="done" id="f-ok" role="status" hidden>'+x.ok+'</div><div class="done" id="f-err" role="alert" hidden style="background:var(--red);color:var(--white)">'+x.fail+'</div></div></div><div class="end"></div></form>';
+  +'<div class="done" id="f-ok" role="status" hidden>'+x.ok+'</div><div class="done" id="f-err" role="alert" hidden style="background:var(--black);color:var(--white);border-color:var(--red)">'+x.fail+'</div></div></div><div class="end"></div></form>';
   function fld(id,type,label,hint,req,ac){return '<div class="fld"><label for="'+id+'">'+label+'<span class="req">'+req+'</span></label>'+(hint?'<span class="mute" style="font-size:14px" id="'+id+'-h">'+hint+'</span>':'')+'<input class="tx" id="'+id+'" type="'+type+'" autocomplete="'+ac+'"'+(hint?' aria-describedby="'+id+'-h"':'')+'><span class="err" id="'+id+'-e"></span></div>'}
 }
 
